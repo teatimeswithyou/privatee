@@ -13,8 +13,8 @@ const TicketPage = ({ params }: TicketPageProps) => {
   }
   return (
     <div>
-      <h2 className="text-lg">{ticket?.title}</h2>
-      <p className="text-sm">{ticket?.content}</p>
+      <h2 className="text-lg">{ticket.title}</h2>
+      <p className="text-sm">{ticket.content}</p>
     </div>
   )
 }
