@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { initialTickets } from "@/data"
+import { TicketItem } from "@/features/ticket/components/ticket-item"
 import { ticketsPath } from "@/paths"
 
 import { Button } from "@/components/ui/button"
@@ -11,8 +12,9 @@ type TicketPageProps = {
   }
 }
 
-const TicketPage = ({ params }: TicketPageProps) => {
-  const ticket = initialTickets.find((ticket) => ticket.id === params.ticketId)
+const TicketPage = async ({ params }: TicketPageProps) => {
+  const { ticketId } = await params
+  const ticket = initialTickets.find((ticket) => ticket.id === ticketId)
   if (!ticket) {
     return (
       <Placeholder
@@ -27,9 +29,8 @@ const TicketPage = ({ params }: TicketPageProps) => {
   }
 
   return (
-    <div>
-      <h2 className="text-lg">{ticket.title}</h2>
-      <p className="text-sm">{ticket.content}</p>
+    <div className="animate-fade-in-from-top flex justify-center">
+      <TicketItem ticket={ticket} isDetail />
     </div>
   )
 }

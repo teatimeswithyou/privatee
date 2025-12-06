@@ -12,10 +12,11 @@ export const Header = () => {
           href={HomePath()}
           className={buttonVariants({ variant: "ghost" })}
         >
-          <LucideKanban />
-          <h1 className="ml-2 text-lg font-semibold">Ticky</h1>
+          <LucideKanban strokeWidth={4} />
+          <h1 className="text-lg font-semibold">Ticky</h1>
         </Link>
       </div>
+
       <div>
         <Link
           href={ticketsPath()}
