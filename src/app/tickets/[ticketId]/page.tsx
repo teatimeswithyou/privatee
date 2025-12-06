@@ -1,6 +1,7 @@
+import { Suspense } from "react"
 import Link from "next/link"
-import { initialTickets } from "@/data"
 import { TicketItem } from "@/features/ticket/components/ticket-item"
+import { getTicket } from "@/features/ticket/queries/get-ticket"
 import { ticketsPath } from "@/paths"
 
 import { Button } from "@/components/ui/button"
@@ -13,8 +14,8 @@ type TicketPageProps = {
 }
 
 const TicketPage = async ({ params }: TicketPageProps) => {
-  const { ticketId } = await params
-  const ticket = initialTickets.find((ticket) => ticket.id === ticketId)
+  const ticket = await getTicket(params.ticketId)
+
   if (!ticket) {
     return (
       <Placeholder
@@ -29,9 +30,11 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   }
 
   return (
-    <div className="animate-fade-in-from-top flex justify-center">
-      <TicketItem ticket={ticket} isDetail />
-    </div>
+    <Suspense>
+      <div className="flex animate-fade-in-from-top justify-center">
+        <TicketItem ticket={ticket} isDetail />
+      </div>
+    </Suspense>
   )
 }
 
