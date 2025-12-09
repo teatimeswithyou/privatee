@@ -1,4 +1,8 @@
-'use server'
+"use server"
+
+import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
+import { ticketsPath } from "@/paths"
 
 import { prisma } from "@/lib/prisma"
 
@@ -8,4 +12,7 @@ export const deleteTicket = async (id: string) => {
       id,
     },
   })
+
+  revalidatePath(ticketsPath())
+  redirect(ticketsPath())
 }
