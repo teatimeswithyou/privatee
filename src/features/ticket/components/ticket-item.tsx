@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { ticketPath } from "@/paths"
+import { ticketEditPath, ticketPath } from "@/paths"
 import { Ticket } from "@prisma/client"
 import clsx from "clsx"
-import { LucideExternalLink, LucideTrash } from "lucide-react"
+import { LucideExternalLink, LucidePencil, LucideTrash } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -32,6 +32,14 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
     </form>
   )
 
+  const editButton = (
+    <Button variant="outline" size="icon" asChild>
+      <Link prefetch href={ticketEditPath(ticket.id)}>
+        <LucidePencil className="h-4 w-4" />
+      </Link>
+    </Button>
+  )
+
   return (
     <div
       className={clsx("flex w-full gap-x-1", {
@@ -53,7 +61,17 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
         </CardContent>
       </Card>
       <div className="flex flex-col gap-y-2">
-        {isDetail ? deleteButton : detailButton}
+        {isDetail ? (
+          <>
+            {deleteButton}
+            {editButton}
+          </>
+        ) : (
+          <>
+            {detailButton}
+            {editButton}
+          </>
+        )}
       </div>
     </div>
   )
