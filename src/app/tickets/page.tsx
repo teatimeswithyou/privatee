@@ -1,6 +1,6 @@
 import { Suspense } from "react"
-import { TicketCreateForm } from "@/features/ticket/components/ticket-create-form"
 import { TicketsList } from "@/features/ticket/components/ticket-list"
+import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
 import { ErrorBoundary } from "react-error-boundary"
 
 import { CardCompact } from "@/components/card-compact"
@@ -18,7 +18,7 @@ const TicketsPage = () => {
       <CardCompact
         title="Create ticket"
         description="A new ticket will be created"
-        content={<TicketCreateForm />}
+        content={<TicketUpsertForm />}
         className="w-full max-w-[420px] self-center"
       />
 
