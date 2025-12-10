@@ -9,6 +9,7 @@ import { prisma } from "@/lib/prisma"
 import {
   ActionState,
   fromErrorToActionState,
+  toActionState,
 } from "@/components/form/utils/to-action-state"
 
 const updateTicketSchema = z.object({
@@ -44,5 +45,5 @@ export const upsertTicket = async (
     redirect(ticketsPath())
   }
 
-  return { message: "Ticket created", fieldErrors: {} }
+  return toActionState("SUCCESS", "Ticket created")
 }

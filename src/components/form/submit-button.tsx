@@ -13,7 +13,7 @@ export const SubmitButton = ({ label }: SubmitButtonProps) => {
   return (
     <Button disabled={pending} type="submit">
       {pending && <LucideLoaderCircle className="mr-2 h-4 w-4 animate-spin" />}
-      {label ? "Edit" : "Create"}
+      {label}
     </Button>
   )
 }

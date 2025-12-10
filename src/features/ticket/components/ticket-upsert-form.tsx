@@ -7,7 +7,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { FieldError } from "@/components/form/field-error"
+import { useActionFeedback } from "@/components/form/hooks/use-action-feedback"
 import { SubmitButton } from "@/components/form/submit-button"
+import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state"
 
 import { upsertTicket } from "../actions/upsert-ticket"
 
@@ -18,11 +20,17 @@ type TicketUpdateFormProps = {
 export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
   const [actionState, action] = useActionState(
     upsertTicket.bind(null, ticket?.id),
-    {
-      message: "",
-      fieldErrors: {},
-    }
+    EMPTY_ACTION_STATE
   )
+
+  useActionFeedback(actionState, {
+    onSuccess: ({ actionState }) => {
+      console.log(actionState.message)
+    },
+    onError: ({ actionState }) => {
+      console.log(actionState.message)
+    },
+  })
 
   return (
     <form action={action} className="flex flex-col gap-y-2">
@@ -48,8 +56,6 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
       <FieldError actionState={actionState} name="content" />
 
       <SubmitButton label={ticket ? "Edit" : "Create"} />
-
-      {actionState.message}
     </form>
   )
 }
