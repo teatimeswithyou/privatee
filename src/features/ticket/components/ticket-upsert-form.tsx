@@ -2,6 +2,7 @@
 
 import { useActionState } from "react"
 import { Ticket } from "@prisma/client"
+import { toast } from "sonner"
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -25,10 +26,10 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
 
   useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
-      console.log(actionState.message)
+      toast.success(actionState.message)
     },
     onError: ({ actionState }) => {
-      console.log(actionState.message)
+      toast.error(actionState.message)
     },
   })
 

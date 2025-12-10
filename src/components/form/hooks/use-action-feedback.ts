@@ -22,11 +22,15 @@ export const useActionFeedback = (
     if (!isUpdate) return
 
     if (actionState.status === "ERROR") {
-      options.onSuccess?.({ actionState })
+      if (actionState.message) {
+        options.onError?.({ actionState })
+      }
     }
 
     if (actionState.status === "SUCCESS") {
-      options.onError?.({ actionState })
+      if (actionState.message) {
+        options.onSuccess?.({ actionState })
+      }
     }
     prevTimestamp.current = actionState.timestamp
   }, [actionState, options, isUpdate])
