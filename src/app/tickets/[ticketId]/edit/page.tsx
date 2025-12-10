@@ -5,9 +5,9 @@ import { getTicket } from "@/features/ticket/queries/get-ticket"
 import { CardCompact } from "@/components/card-compact"
 
 type TicketEditPageProps = {
-  params: {
+  params: Promise<{
     ticketId: string
-  }
+  }>
 }
 
 const TicketEditPage = async ({ params }: TicketEditPageProps) => {

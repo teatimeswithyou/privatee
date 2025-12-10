@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+import { setCookieByKey } from "@/actions/cookies"
 import { ticketsPath } from "@/paths"
 import { z } from "zod"
 
@@ -41,7 +42,9 @@ export const upsertTicket = async (
 
   revalidatePath(ticketsPath())
 
+  // updating existing ticket
   if (id) {
+    await setCookieByKey("toast", "Ticket Updated")
     redirect(ticketsPath())
   }
 
