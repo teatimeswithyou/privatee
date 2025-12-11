@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ticketEditPath, ticketPath } from "@/paths"
+import { toCurrencyFromCent } from "@/utils/currency"
 import { Ticket } from "@prisma/client"
 import clsx from "clsx"
 import { LucideExternalLink, LucidePencil, LucideTrash } from "lucide-react"
@@ -67,7 +68,9 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
         </CardContent>
         <CardFooter className="flex justify-between">
           <p className="test-sm text-muted-foreground">{ticket.deadline}</p>
-          <p className="test-sm text-muted-foreground">{ticket.bounty}</p>
+          <p className="test-sm text-muted-foreground">
+            {toCurrencyFromCent(ticket.bounty)}
+          </p>
         </CardFooter>
       </Card>
       <div className="flex flex-col gap-y-2">

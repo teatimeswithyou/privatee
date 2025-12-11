@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import { fromCent } from "@/utils/currency"
 import { Ticket } from "@prisma/client"
 
 import { Input } from "@/components/ui/input"
@@ -68,7 +69,8 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
             type="number"
             step=".01"
             defaultValue={
-              (actionState.payload?.get("bounty") as string) ?? ticket?.bounty
+              (actionState.payload?.get("bounty") as string) ??
+              (ticket?.bounty ? fromCent(ticket.bounty) : "")
             }
           />
           <FieldError actionState={actionState} name="bounty" />

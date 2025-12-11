@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { setCookieByKey } from "@/actions/cookies"
 import { ticketsPath } from "@/paths"
+import { toCent } from "@/utils/currency"
 import { z } from "zod"
 
 import { prisma } from "@/lib/prisma"
@@ -33,12 +34,17 @@ export const upsertTicket = async (
       bounty: formData.get("bounty"),
     })
 
+    const dbData = {
+      ...data,
+      bounty: toCent(data.bounty),
+    }
+
     await prisma.ticket.upsert({
       where: {
         id: id || "",
       },
-      update: data,
-      create: data,
+      update: dbData,
+      create: dbData,
     })
   } catch (error) {
     return fromErrorToActionState(error, formData)
