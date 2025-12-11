@@ -1,5 +1,8 @@
-import { cloneElement, ReactElement, useState } from "react"
+import { cloneElement, ReactElement, useActionState, useState } from "react"
 
+import { Form } from "./form/form"
+import { SubmitButton } from "./form/submit-button"
+import { ActionState, EMPTY_ACTION_STATE } from "./form/utils/to-action-state"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,12 +13,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "./ui/alert-dialog"
-import { Button } from "./ui/button"
 
 type ConfirmDialogProps = {
   title?: string
   description?: string
-  action: () => Promise<void>
+  action: () => Promise<ActionState>
   trigger: ReactElement<HTMLDivElement>
 }
 
@@ -32,6 +34,12 @@ export const useConfirmDialog = ({
     onClick: () => setIsOpen((open) => !open),
   })
 
+  const [actionState, formAction] = useActionState(action, EMPTY_ACTION_STATE)
+
+  const handleSuccess = () => {
+    setIsOpen(false)
+  }
+
   const dialog = (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogContent>
@@ -42,9 +50,13 @@ export const useConfirmDialog = ({
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction asChild>
-            <form action={action}>
-              <Button type="submit">Confirm</Button>
-            </form>
+            <Form
+              action={formAction}
+              actionState={actionState}
+              onSuccess={handleSuccess}
+            >
+              <SubmitButton label="Confirm" />
+            </Form>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
