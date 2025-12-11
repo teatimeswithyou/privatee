@@ -1,13 +1,16 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useRef } from "react"
 import { fromCent } from "@/utils/currency"
 import { Ticket } from "@prisma/client"
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { DatePicker } from "@/components/date-picker"
+import {
+  DatePicker,
+  ImperativeHandleFromDatePicker,
+} from "@/components/date-picker"
 import { FieldError } from "@/components/form/field-error"
 import { Form } from "@/components/form/form"
 import { SubmitButton } from "@/components/form/submit-button"
@@ -25,8 +28,16 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
     EMPTY_ACTION_STATE
   )
 
+  const datePickerImperativeHandleRef = useRef<ImperativeHandleFromDatePicker>({
+    reset: () => undefined,
+  })
+
+  const handleSuccess = () => {
+    datePickerImperativeHandleRef.current?.reset()
+  }
+
   return (
-    <Form action={action} actionState={actionState}>
+    <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
       <Label htmlFor="title">Title</Label>
       <Input
         id="title"
@@ -52,6 +63,7 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
         <div className="w-1/2">
           <Label htmlFor="deadline">deadline</Label>
           <DatePicker
+            imperativeHandleRef={datePickerImperativeHandleRef}
             id="deadline"
             name="deadline"
             defaultValue={

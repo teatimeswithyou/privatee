@@ -8,15 +8,25 @@ type FormProps = {
   action: (payload: FormData) => void
   actionState: ActionState
   children: ReactNode
+  onSuccess?: (actionState: ActionState) => void
+  onError?: (actionState: ActionState) => void
 }
 
-export const Form = ({ action, children, actionState }: FormProps) => {
+export const Form = ({
+  action,
+  children,
+  actionState,
+  onSuccess,
+  onError,
+}: FormProps) => {
   useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
       toast.success(actionState.message)
+      onSuccess?.(actionState)
     },
     onError: ({ actionState }) => {
       toast.error(actionState.message)
+      onError?.(actionState)
     },
   })
   return (
