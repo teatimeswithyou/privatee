@@ -5,7 +5,13 @@ import clsx from "clsx"
 import { LucideExternalLink, LucidePencil, LucideTrash } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 
 import { deleteTicket } from "../actions/delete-ticket"
 import { TICKET_ICONS } from "../constants"
@@ -59,6 +65,10 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
             {ticket.content}
           </span>
         </CardContent>
+        <CardFooter className="flex justify-between">
+          <p className="test-sm text-muted-foreground">{ticket.deadline}</p>
+          <p className="test-sm text-muted-foreground">{ticket.bounty}</p>
+        </CardFooter>
       </Card>
       <div className="flex flex-col gap-y-2">
         {isDetail ? (

@@ -6,6 +6,7 @@ import { Ticket } from "@prisma/client"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { DatePicker } from "@/components/date-picker"
 import { FieldError } from "@/components/form/field-error"
 import { Form } from "@/components/form/form"
 import { SubmitButton } from "@/components/form/submit-button"
@@ -45,6 +46,34 @@ export const TicketUpsertForm = ({ ticket }: TicketUpdateFormProps) => {
         name="content"
       />
       <FieldError actionState={actionState} name="content" />
+
+      <div className="mb-1 flex gap-x-2">
+        <div className="w-1/2">
+          <Label htmlFor="deadline">deadline</Label>
+          <DatePicker
+            id="deadline"
+            name="deadline"
+            defaultValue={
+              (actionState.payload?.get("deadline") as string) ??
+              ticket?.deadline
+            }
+          />
+          <FieldError actionState={actionState} name="deadline" />
+        </div>
+        <div className="w-1/2">
+          <Label htmlFor="bounty">Bounty ($)</Label>
+          <Input
+            id="bounty"
+            name="bounty"
+            type="number"
+            step=".01"
+            defaultValue={
+              (actionState.payload?.get("bounty") as string) ?? ticket?.bounty
+            }
+          />
+          <FieldError actionState={actionState} name="bounty" />
+        </div>
+      </div>
 
       <SubmitButton label={ticket ? "Edit" : "Create"} />
     </Form>
