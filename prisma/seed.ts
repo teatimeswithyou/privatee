@@ -8,20 +8,21 @@ const tickets = [
     content: "first ticket from db",
     status: "DONE" as const,
     deadline: "2026-31-1",
-    bounty: "100",
+    bounty: 100,
   },
   {
     title: "Ticket 2",
     content: "second ticket from db",
     status: "OPEN" as const,
     deadline: "2026-31-1",
-    bounty: "299",
+    bounty: 299,
   },
   {
     title: "Ticket 3",
     content: "third ticket from db",
     status: "IN_PROGRESS" as const,
-    bounty: "1488",
+    deadline: "2026-31-1",
+    bounty: 1488,
   },
 ]
 
