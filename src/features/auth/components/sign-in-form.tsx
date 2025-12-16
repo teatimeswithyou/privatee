@@ -8,10 +8,10 @@ import { Form } from "@/components/form/form"
 import { SubmitButton } from "@/components/form/submit-button"
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state"
 
-import { signUp } from "../actions/sign-up"
+import { signIn } from "../actions/sign-in"
 
 export const SignInForm = () => {
-  const [actionState, action] = useActionState(signUp, EMPTY_ACTION_STATE)
+  const [actionState, action] = useActionState(signIn, EMPTY_ACTION_STATE)
 
   return (
     <Form actionState={actionState} action={action}>

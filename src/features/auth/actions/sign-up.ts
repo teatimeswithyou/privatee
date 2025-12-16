@@ -1,11 +1,16 @@
 "use server"
 
+import { cookies } from "next/headers"
+import { redirect } from "next/navigation"
+import { ticketsPath } from "@/paths"
+import { hash } from "@node-rs/argon2"
 import z from "zod"
 
+import { lucia } from "@/lib/lucia"
+import { prisma } from "@/lib/prisma"
 import {
   ActionState,
   fromErrorToActionState,
-  toActionState,
 } from "@/components/form/utils/to-action-state"
 
 const signUpSchema = z
@@ -34,14 +39,27 @@ const signUpSchema = z
 
 export const signUp = async (_actionState: ActionState, formData: FormData) => {
   try {
-    const { username, email, password, confirmPassword } = signUpSchema.parse(
+    const { username, email, password } = signUpSchema.parse(
       Object.fromEntries(formData)
     )
 
-    // TODO: store in db
+    const passwordHash = await hash(password)
+    const user = await prisma.user.create({
+      data: {
+        username,
+        email,
+        passwordHash,
+      },
+    })
+    const session = await lucia.createSession(user.id, {})
+    const sessionCookie = lucia.createSessionCookie(session.id)
+
+    const res = await cookies()
+
+    res.set(sessionCookie.name, sessionCookie.value, sessionCookie.attributes)
   } catch (error) {
-    console.log("e")
     return fromErrorToActionState(error, formData)
   }
-  return toActionState("SUCCESS", "Sign up Successful")
+
+  redirect(ticketsPath())
 }

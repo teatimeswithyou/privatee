@@ -1,12 +1,17 @@
 "use server"
 
+import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { ticketsPath } from "@/paths"
+import { verify } from "@node-rs/argon2"
 import z from "zod"
 
+import { lucia } from "@/lib/lucia"
+import { prisma } from "@/lib/prisma"
 import {
   ActionState,
   fromErrorToActionState,
+  toActionState,
 } from "@/components/form/utils/to-action-state"
 
 const signInSchema = z.object({
@@ -18,9 +23,25 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
   try {
     const { email, password } = signInSchema.parse(Object.fromEntries(formData))
 
-    // TODO: store in db
+    const user = await prisma.user.findUnique({
+      where: { email },
+    })
+    if (!user) {
+      return toActionState("ERROR", "Incorrect email or password")
+    }
+
+    const validPassword = await verify(user.passwordHash, password)
+
+    if (!validPassword) {
+      return toActionState("ERROR", "Incorrect email or password")
+    }
+
+    const session = await lucia.createSession(user.id, {})
+    const sessionCookie = lucia.createSessionCookie(session.id)
+    const res = await cookies()
+
+    res.set(sessionCookie.name, sessionCookie.value, sessionCookie.attributes)
   } catch (error) {
-    console.log("e")
     return fromErrorToActionState(error, formData)
   }
 
