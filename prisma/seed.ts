@@ -42,8 +42,8 @@ const seed = async () => {
   const t0 = performance.now()
   console.log("DB Seed: Started ...")
 
-  await prisma.user.deleteMany()
   await prisma.ticket.deleteMany()
+  await prisma.user.deleteMany()
 
   const passwordHash = await hash("secret")
 

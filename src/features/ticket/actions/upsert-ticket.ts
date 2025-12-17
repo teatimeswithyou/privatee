@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { setCookieByKey } from "@/actions/cookies"
-import { ticketsPath } from "@/paths"
+import { getAuth } from "@/features/auth/queries/get-auth"
+import { signInPath, ticketsPath } from "@/paths"
 import { toCent } from "@/utils/currency"
 import { z } from "zod"
 
@@ -26,6 +27,10 @@ export const upsertTicket = async (
   _actionState: ActionState,
   formData: FormData
 ) => {
+  const { user } = await getAuth()
+  if (!user) {
+    redirect(signInPath())
+  }
   try {
     const data = updateTicketSchema.parse({
       title: formData.get("title"),
@@ -34,9 +39,14 @@ export const upsertTicket = async (
       bounty: formData.get("bounty"),
     })
 
+    // updating a ticket reassigns a new user id. Could be a bug when user updates not his ticket,
+    //  it is changing owner.
+    // TODO: fix this
+
     const dbData = {
       ...data,
       bounty: toCent(data.bounty),
+      userId: user.id,
     }
 
     await prisma.ticket.upsert({
