@@ -15,10 +15,21 @@ export const SignUpForm = () => {
 
   return (
     <Form actionState={actionState} action={action}>
-      <Input id="username" name="username" placeholder="Username" />
+      <Input
+        id="username"
+        name="username"
+        placeholder="Username"
+        defaultValue={actionState.payload?.get("username") as string}
+      />
       <FieldError actionState={actionState} name="username" />
 
-      <Input id="email" type="email" name="email" placeholder="Email" />
+      <Input
+        id="email"
+        type="email"
+        name="email"
+        placeholder="Email"
+        defaultValue={actionState.payload?.get("email") as string}
+      />
       <FieldError actionState={actionState} name="email" />
 
       <Input
@@ -26,6 +37,7 @@ export const SignUpForm = () => {
         type="password"
         name="password"
         placeholder="password"
+        defaultValue={actionState.payload?.get("password") as string}
       />
       <FieldError actionState={actionState} name="Password" />
 
@@ -34,6 +46,7 @@ export const SignUpForm = () => {
         id="confirmPassword"
         name="confirmPassword"
         placeholder="Confirm password"
+        defaultValue={actionState.payload?.get("confirmPassword") as string}
       />
       <FieldError actionState={actionState} name="confirmPassword" />
 

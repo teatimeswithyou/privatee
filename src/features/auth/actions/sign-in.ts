@@ -22,18 +22,18 @@ const signInSchema = z.object({
 export const signIn = async (_actionState: ActionState, formData: FormData) => {
   try {
     const { email, password } = signInSchema.parse(Object.fromEntries(formData))
-
     const user = await prisma.user.findUnique({
       where: { email },
     })
+
     if (!user) {
-      return toActionState("ERROR", "Incorrect email or password")
+      return toActionState("ERROR", "Incorrect email or password", formData)
     }
 
     const validPassword = await verify(user.passwordHash, password)
 
     if (!validPassword) {
-      return toActionState("ERROR", "Incorrect email or password")
+      return toActionState("ERROR", "Incorrect email or password", formData)
     }
 
     const session = await lucia.createSession(user.id, {})

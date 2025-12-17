@@ -4,6 +4,7 @@ import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { ticketsPath } from "@/paths"
 import { hash } from "@node-rs/argon2"
+import { Prisma } from "@prisma/client"
 import z from "zod"
 
 import { lucia } from "@/lib/lucia"
@@ -11,6 +12,7 @@ import { prisma } from "@/lib/prisma"
 import {
   ActionState,
   fromErrorToActionState,
+  toActionState,
 } from "@/components/form/utils/to-action-state"
 
 const signUpSchema = z
@@ -58,6 +60,16 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
 
     res.set(sessionCookie.name, sessionCookie.value, sessionCookie.attributes)
   } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return toActionState(
+        "ERROR",
+        "Either email or username is already in use",
+        formData
+      )
+    }
     return fromErrorToActionState(error, formData)
   }
 
