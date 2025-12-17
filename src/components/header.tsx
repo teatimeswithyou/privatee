@@ -1,11 +1,15 @@
 import Link from "next/link"
+import { signOut } from "@/features/auth/actions/sign-out"
+// import { getAuth } from "@/features/auth/queries/get-auth"
 import { HomePath, signInPath, signUpPath, ticketsPath } from "@/paths"
-import { LucideKanban } from "lucide-react"
+import { LucideKanban, LucideLogOut } from "lucide-react"
 
+import { SubmitButton } from "./form/submit-button"
 import { ThemeSwitcher } from "./theme/theme-switcher"
 import { buttonVariants } from "./ui/button"
 
-export const Header = () => {
+export const Header = async () => {
+  // const { user } = await getAuth()
   const navItems = (
     <>
       <Link
@@ -26,6 +30,12 @@ export const Header = () => {
       >
         Sign Up
       </Link>
+      <form action={signOut}>
+        <SubmitButton
+          label="Sign out"
+          icon={<LucideLogOut className="h-4 w-4" />}
+        />
+      </form>
     </>
   )
   return (
