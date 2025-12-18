@@ -5,5 +5,13 @@ export const getTickets = async () => {
     orderBy: {
       createdAt: "desc",
     },
+    include: {
+      user: {
+        select: {
+          id: true,
+          username: true,
+        },
+      },
+    },
   })
 }
