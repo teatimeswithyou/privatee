@@ -8,8 +8,6 @@ import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"
 import { Spinner } from "@/components/spinner"
 
-export const revalidate = 30
-
 const TicketsPage = () => {
   return (
     <div className="flex flex-1 flex-col gap-y-8">
