@@ -6,7 +6,7 @@ import { getAuth } from "./get-auth"
 export const getAuthOrRedirect = async () => {
   const auth = await getAuth()
 
-  if (!auth) {
+  if (!auth.user) {
     redirect(signInPath())
   }
 
