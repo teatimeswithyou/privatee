@@ -7,6 +7,8 @@ import {
   LucidePencil,
 } from "lucide-react"
 
+import { getAuth } from "@/features/auth/queries/get-auth"
+import { isOwner } from "@/features/auth/utils/is-owner"
 import { toCurrencyFromCent } from "@/utils/currency"
 import { ticketEditPath, ticketPath } from "@/paths"
 import { Button } from "@/components/ui/button"
@@ -35,7 +37,9 @@ type TicketItemProps = {
   isDetail?: boolean
 }
 
-export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
+export const TicketItem = async ({ ticket, isDetail }: TicketItemProps) => {
+  const { user } = await getAuth()
+  const isTicketOwner = isOwner(user, ticket)
   const detailButton = (
     <Button variant="outline" asChild size="icon">
       <Link prefetch href={ticketPath(ticket.id)} className="text-sm">
@@ -44,7 +48,7 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
     </Button>
   )
 
-  const editButton = (
+  const editButton = isTicketOwner && (
     <Button variant="outline" size="icon" asChild>
       <Link prefetch href={ticketEditPath(ticket.id)}>
         <LucidePencil className="h-4 w-4" />
@@ -52,7 +56,7 @@ export const TicketItem = ({ ticket, isDetail }: TicketItemProps) => {
     </Button>
   )
 
-  const moreMenu = (
+  const moreMenu = isTicketOwner && (
     <TicketMoreMenu
       trigger={
         <Button variant="outline" size="icon">
