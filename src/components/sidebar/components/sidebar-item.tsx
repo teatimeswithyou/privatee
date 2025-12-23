@@ -1,6 +1,5 @@
 import { cloneElement } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
@@ -12,12 +11,14 @@ import { NavItem } from "../types"
 type SidebarItemProps = {
   navItem: NavItem
   isOpen: boolean
+  isActive: boolean
 }
 
-export const SidebarItem = ({ navItem, isOpen }: SidebarItemProps) => {
-  const path = usePathname()
-  const isActive = path === navItem.href
-
+export const SidebarItem = ({
+  navItem,
+  isOpen,
+  isActive,
+}: SidebarItemProps) => {
   return (
     <>
       {navItem.separator && <Separator />}

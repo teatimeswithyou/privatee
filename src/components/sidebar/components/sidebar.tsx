@@ -1,15 +1,25 @@
 "use client"
 
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import { cn } from "@/lib/utils"
+import { getActivePath } from "@/utils/get-active-path"
+import { signInPath, signUpPath } from "@/paths"
 
 import { navItems } from "../constants"
 import { SidebarItem } from "./sidebar-item"
 
 export const SideBar = () => {
   const { isFetched, user } = useAuth()
+  const pathName = usePathname()
+
+  const { activeIndex } = getActivePath(
+    pathName,
+    navItems.map((item) => item.href),
+    [signInPath(), signUpPath()]
+  )
 
   const [isTransition, setTransition] = useState(false)
   const [isOpen, setOpen] = useState(false)
@@ -37,9 +47,10 @@ export const SideBar = () => {
     >
       <div className="px-3 py-4">
         <nav className="space-y-2">
-          {navItems.map((navItem) => (
+          {navItems.map((navItem, idx) => (
             <SidebarItem
               key={navItem.title}
+              isActive={activeIndex === idx}
               isOpen={isOpen}
               navItem={navItem}
             />
