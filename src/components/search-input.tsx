@@ -1,30 +1,31 @@
 "use client"
 
 import { ChangeEvent } from "react"
-import { useQueryState } from "nuqs"
 import { useDebouncedCallback } from "use-debounce"
-
-import { searchParser } from "@/features/ticket/search-params"
 
 import { Input } from "./ui/input"
 
 type SearchInputProps = {
   placeholder: string
+  value: string
+  onChange: (value: string) => void
 }
 
-export const SearchInput = ({ placeholder }: SearchInputProps) => {
-  const [search, setSearch] = useQueryState("search", searchParser)
-
+export const SearchInput = ({
+  placeholder,
+  value,
+  onChange,
+}: SearchInputProps) => {
   const handleSearch = useDebouncedCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
-      setSearch(event.target.value)
+      onChange(event.target.value)
     },
     250
   )
 
   return (
     <Input
-      defaultValue={search}
+      defaultValue={value}
       placeholder={placeholder}
       onChange={handleSearch}
     />

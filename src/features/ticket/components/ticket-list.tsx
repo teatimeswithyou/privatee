@@ -1,10 +1,10 @@
 import { Placeholder } from "@/components/placeholder"
-import { SearchInput } from "@/components/search-input"
-import { SortSelect } from "@/components/sort-select"
 
 import { getTickets } from "../queries/get-tickets"
 import { ParsedSearchParams } from "../search-params"
 import { TicketItem } from "./ticket-item"
+import { TicketSearchInput } from "./ticket-search-input"
+import { TicketSortSelect } from "./ticket-sort-select"
 
 type TicketsListProps = {
   userId?: string
@@ -20,9 +20,8 @@ export const TicketsList = async ({
   return (
     <div className="flex flex-1 animate-fade-in-from-top flex-col items-center gap-y-4">
       <div className="flex w-full max-w-[420px] gap-y-2">
-        <SearchInput placeholder="Search tickets ..." />
-        <SortSelect
-          defaultValue="newest"
+        <TicketSearchInput placeholder="Search tickets ..." />
+        <TicketSortSelect
           options={[
             { sortKey: "createdAt", sortValue: "desc", label: "Newest" },
             { sortKey: "bounty", sortValue: "desc", label: "Bounty" },
