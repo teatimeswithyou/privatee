@@ -1,10 +1,11 @@
 import { Suspense } from "react"
+import { SearchParams } from "nuqs/server"
 import { ErrorBoundary } from "react-error-boundary"
 
 import { getAuth } from "@/features/auth/queries/get-auth"
 import { TicketsList } from "@/features/ticket/components/ticket-list"
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
-import { SearchParams } from "@/features/ticket/search-params"
+import { searchParamsCache } from "@/features/ticket/search-params"
 import { CardCompact } from "@/components/card-compact"
 import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"
@@ -30,7 +31,10 @@ const TicketsPage = async ({ searchParams }: TicketsPageParams) => {
 
       <ErrorBoundary fallback={<Placeholder label="Something went wrong!" />}>
         <Suspense fallback={<Spinner />}>
-          <TicketsList searchParams={params} userId={user?.id} />
+          <TicketsList
+            searchParams={searchParamsCache.parse(params)}
+            userId={user?.id}
+          />
         </Suspense>
       </ErrorBoundary>
     </div>

@@ -3,12 +3,12 @@ import { SearchInput } from "@/components/search-input"
 import { SortSelect } from "@/components/sort-select"
 
 import { getTickets } from "../queries/get-tickets"
-import { SearchParams } from "../search-params"
+import { ParsedSearchParams } from "../search-params"
 import { TicketItem } from "./ticket-item"
 
 type TicketsListProps = {
   userId?: string
-  searchParams: SearchParams
+  searchParams: ParsedSearchParams
 }
 
 export const TicketsList = async ({
@@ -19,7 +19,7 @@ export const TicketsList = async ({
 
   return (
     <div className="flex flex-1 animate-fade-in-from-top flex-col items-center gap-y-4">
-      <div className="flex w-full max-w-[420px] gap-x-2">
+      <div className="flex w-full max-w-[420px] gap-y-2">
         <SearchInput placeholder="Search tickets ..." />
         <SortSelect
           defaultValue="newest"

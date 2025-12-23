@@ -1,8 +1,9 @@
 import { Suspense } from "react"
+import { SearchParams } from "nuqs/server"
 import { ErrorBoundary } from "react-error-boundary"
 
 import { TicketsList } from "@/features/ticket/components/ticket-list"
-import { SearchParams } from "@/features/ticket/search-params"
+import { searchParamsCache } from "@/features/ticket/search-params"
 import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"
 import { Spinner } from "@/components/spinner"
@@ -23,7 +24,7 @@ const HomePage = async ({ searchParams }: HomePageParams) => {
 
       <ErrorBoundary fallback={<Placeholder label="Something went wrong!" />}>
         <Suspense fallback={<Spinner />}>
-          <TicketsList searchParams={params} />
+          <TicketsList searchParams={searchParamsCache.parse(params)} />
         </Suspense>
       </ErrorBoundary>
     </div>
