@@ -24,8 +24,9 @@ export const TicketsList = async ({
         <SortSelect
           defaultValue="newest"
           options={[
-            { label: "Newest", value: "newest" },
-            { label: "Bounty", value: "bounty" },
+            { sortKey: "createdAt", sortValue: "desc", label: "Newest" },
+            { sortKey: "bounty", sortValue: "desc", label: "Bounty" },
+            { sortKey: "createdAt", sortValue: "asc", label: "Oldest" },
           ]}
         />
       </div>

@@ -15,14 +15,19 @@ export const searchParser = parseAsString.withDefault("").withOptions({
   clearOnDefault: true,
 })
 
-export const sortParser = parseAsString.withDefault("newest").withOptions({
+export const sortParser = {
+  sortKey: parseAsString.withDefault("createdAt"),
+  sortValue: parseAsString.withDefault("desc"),
+}
+
+export const sortOptions = {
   shallow: false,
   clearOnDefault: true,
-})
+}
 
 const params = {
   search: searchParser,
-  sort: sortParser,
+  ...sortParser,
 }
 
 export const searchParamsCache = createSearchParamsCache(params)
