@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import { ErrorBoundary } from "react-error-boundary"
 
+import { getAuth } from "@/features/auth/queries/get-auth"
 import { TicketsList } from "@/features/ticket/components/ticket-list"
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
 import { CardCompact } from "@/components/card-compact"
@@ -8,10 +9,12 @@ import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"
 import { Spinner } from "@/components/spinner"
 
-const TicketsPage = () => {
+const TicketsPage = async () => {
+  const { user } = await getAuth()
+
   return (
     <div className="flex flex-1 flex-col gap-y-8">
-      <Heading title="Tickets" description="All your tickets at one place" />
+      <Heading title="My tickets" description="All your tickets at one place" />
 
       <CardCompact
         title="Create ticket"
@@ -22,7 +25,7 @@ const TicketsPage = () => {
 
       <ErrorBoundary fallback={<Placeholder label="Something went wrong!" />}>
         <Suspense fallback={<Spinner />}>
-          <TicketsList />
+          <TicketsList userId={user?.id} />
         </Suspense>
       </ErrorBoundary>
     </div>
