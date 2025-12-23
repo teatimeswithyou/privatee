@@ -5,6 +5,7 @@ import "./globals.css"
 
 import { Toaster } from "@/components/ui/sonner"
 import { Header } from "@/components/header"
+import { SideBar } from "@/components/sidebar/components/sidebar"
 import { ThemeProvider } from "@/components/theme/theme-provider"
 
 const geistSans = Geist({
@@ -34,9 +35,14 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <Header />
-          <main className="flex min-h-screen flex-1 flex-col overflow-y-auto overflow-x-hidden bg-secondary/20 px-8 py-24">
-            {children}
-          </main>
+
+          <div className="flex h-screen border-collapse overflow-hidden">
+            <SideBar />
+            <main className="flex min-h-screen flex-1 flex-col overflow-y-auto overflow-x-hidden bg-secondary/20 px-8 py-24">
+              {children}
+            </main>
+          </div>
+
           <Toaster />
         </ThemeProvider>
       </body>
