@@ -4,12 +4,17 @@ import { ErrorBoundary } from "react-error-boundary"
 import { getAuth } from "@/features/auth/queries/get-auth"
 import { TicketsList } from "@/features/ticket/components/ticket-list"
 import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
+import { SearchParams } from "@/features/ticket/search-params"
 import { CardCompact } from "@/components/card-compact"
 import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"
 import { Spinner } from "@/components/spinner"
 
-const TicketsPage = async () => {
+type TicketsPageParams = {
+  searchParams: Promise<SearchParams>
+}
+const TicketsPage = async ({ searchParams }: TicketsPageParams) => {
+  const params = await searchParams
   const { user } = await getAuth()
 
   return (
@@ -25,7 +30,7 @@ const TicketsPage = async () => {
 
       <ErrorBoundary fallback={<Placeholder label="Something went wrong!" />}>
         <Suspense fallback={<Spinner />}>
-          <TicketsList userId={user?.id} />
+          <TicketsList searchParams={params} userId={user?.id} />
         </Suspense>
       </ErrorBoundary>
     </div>
