@@ -1,6 +1,6 @@
 import Link from "next/link"
-import { ticketsPath } from "@/paths"
 
+import { ticketsPath } from "@/paths"
 import { Heading } from "@/components/heading"
 
 const HomePage = () => (

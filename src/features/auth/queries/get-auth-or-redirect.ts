@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+
 import { signInPath } from "@/paths"
 
 import { getAuth } from "./get-auth"

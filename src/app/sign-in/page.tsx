@@ -1,7 +1,7 @@
 import Link from "next/link"
+
 import { SignInForm } from "@/features/auth/components/sign-in-form"
 import { resetPasswordPath, signUpPath } from "@/paths"
-
 import { CardCompact } from "@/components/card-compact"
 
 const SignUpPage = () => {

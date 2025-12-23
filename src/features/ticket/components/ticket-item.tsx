@@ -1,6 +1,4 @@
 import Link from "next/link"
-import { ticketEditPath, ticketPath } from "@/paths"
-import { toCurrencyFromCent } from "@/utils/currency"
 import { Prisma } from "@prisma/client"
 import clsx from "clsx"
 import {
@@ -9,6 +7,8 @@ import {
   LucidePencil,
 } from "lucide-react"
 
+import { toCurrencyFromCent } from "@/utils/currency"
+import { ticketEditPath, ticketPath } from "@/paths"
 import { Button } from "@/components/ui/button"
 import {
   Card,

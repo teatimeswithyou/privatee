@@ -1,10 +1,11 @@
 "use client"
 
 import Link from "next/link"
+import { LucideKanban, LucideLogOut } from "lucide-react"
+
 import { signOut } from "@/features/auth/actions/sign-out"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import { HomePath, signInPath, signUpPath, ticketsPath } from "@/paths"
-import { LucideKanban, LucideLogOut } from "lucide-react"
 
 import { SubmitButton } from "./form/submit-button"
 import { ThemeSwitcher } from "./theme/theme-switcher"

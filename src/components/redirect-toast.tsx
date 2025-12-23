@@ -1,8 +1,9 @@
 "use client"
 
 import { useEffect } from "react"
-import { deleteCookieByKey, getCookieByKey } from "@/actions/cookies"
 import { toast } from "sonner"
+
+import { deleteCookieByKey, getCookieByKey } from "@/actions/cookies"
 
 export const RedirectToast = () => {
   useEffect(() => {

@@ -1,8 +1,8 @@
 import { Suspense } from "react"
-import { TicketsList } from "@/features/ticket/components/ticket-list"
-import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
 import { ErrorBoundary } from "react-error-boundary"
 
+import { TicketsList } from "@/features/ticket/components/ticket-list"
+import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form"
 import { CardCompact } from "@/components/card-compact"
 import { Heading } from "@/components/heading"
 import { Placeholder } from "@/components/placeholder"

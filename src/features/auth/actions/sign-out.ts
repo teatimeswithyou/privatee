@@ -2,9 +2,9 @@
 
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
-import { signInPath } from "@/paths"
 
 import { lucia } from "@/lib/lucia"
+import { signInPath } from "@/paths"
 
 import { getAuth } from "../queries/get-auth"
 

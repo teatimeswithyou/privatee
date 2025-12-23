@@ -2,13 +2,13 @@
 
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
-import { ticketsPath } from "@/paths"
 import { hash } from "@node-rs/argon2"
 import { Prisma } from "@prisma/client"
 import z from "zod"
 
 import { lucia } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
+import { ticketsPath } from "@/paths"
 import {
   ActionState,
   fromErrorToActionState,

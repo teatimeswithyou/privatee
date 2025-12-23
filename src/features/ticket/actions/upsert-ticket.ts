@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import { ticketsPath } from "@/paths"
 import { z } from "zod"
 
 import { setCookieByKey } from "@/actions/cookies"
@@ -10,6 +9,7 @@ import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner"
 import { prisma } from "@/lib/prisma"
 import { toCent } from "@/utils/currency"
+import { ticketsPath } from "@/paths"
 import {
   ActionState,
   fromErrorToActionState,
