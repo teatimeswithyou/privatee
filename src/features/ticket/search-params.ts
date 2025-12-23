@@ -12,7 +12,7 @@ import {
 
 const params = {
   search: parseAsString.withDefault(""),
-  sort: parseAsString.withDefault(""),
+  sort: parseAsString.withDefault("newest"),
 }
 
 export const searchParamsCache = createSearchParamsCache(params)
