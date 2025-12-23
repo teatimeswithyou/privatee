@@ -1,15 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { LucideKanban, LucideLogOut } from "lucide-react"
+import { LucideKanban } from "lucide-react"
 
-import { signOut } from "@/features/auth/actions/sign-out"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import { homePath, signInPath, signUpPath } from "@/paths"
 
-import { SubmitButton } from "./form/submit-button"
-import { ThemeSwitcher } from "./theme/theme-switcher"
-import { buttonVariants } from "./ui/button"
+import { ThemeSwitcher } from "../../components/theme/theme-switcher"
+import { buttonVariants } from "../../components/ui/button"
+import { AccountDropdown } from "./account-dropdown"
 
 export const Header = () => {
   const { isFetched, user } = useAuth()
@@ -19,12 +18,7 @@ export const Header = () => {
   }
 
   const navItems = user ? (
-    <form action={signOut}>
-      <SubmitButton
-        label="Sign out"
-        icon={<LucideLogOut className="h-4 w-4" />}
-      />
-    </form>
+    <AccountDropdown user={user} />
   ) : (
     <>
       <Link

@@ -4,9 +4,9 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 
 import { Toaster } from "@/components/ui/sonner"
-import { Header } from "@/components/header"
-import { SideBar } from "@/components/sidebar/components/sidebar"
 import { ThemeProvider } from "@/components/theme/theme-provider"
+import { Header } from "@/app/_navigation/header"
+import { SideBar } from "@/app/_navigation/sidebar/components/sidebar"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
