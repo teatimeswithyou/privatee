@@ -55,9 +55,9 @@ const seed = async () => {
   })
 
   await prisma.ticket.createMany({
-    data: tickets.map((ticket) => ({
+    data: tickets.map((ticket, idx) => ({
       ...ticket,
-      userId: dbUsers[0].id,
+      userId: dbUsers[idx % 2].id,
     })),
   })
 
