@@ -4,8 +4,6 @@ import { ChangeEvent } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useDebouncedCallback } from "use-debounce"
 
-import "next/router"
-
 import { Input } from "./ui/input"
 
 type SearchInputProps = {
