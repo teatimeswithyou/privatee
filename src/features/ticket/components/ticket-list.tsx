@@ -3,6 +3,7 @@ import { Placeholder } from "@/components/placeholder"
 import { getTickets } from "../queries/get-tickets"
 import { ParsedSearchParams } from "../search-params"
 import { TicketItem } from "./ticket-item"
+import { TicketPagination } from "./ticket-pagination"
 import { TicketSearchInput } from "./ticket-search-input"
 import { TicketSortSelect } from "./ticket-sort-select"
 
@@ -15,11 +16,14 @@ export const TicketsList = async ({
   userId,
   searchParams,
 }: TicketsListProps) => {
-  const tickets = await getTickets(userId, searchParams)
+  const { list: tickets, metadata: ticketsMetaData } = await getTickets(
+    userId,
+    searchParams
+  )
 
   return (
     <div className="flex flex-1 animate-fade-in-from-top flex-col items-center gap-y-4">
-      <div className="flex w-full max-w-[420px] gap-y-2">
+      <div className="flex w-full max-w-[420px] gap-x-2">
         <TicketSearchInput placeholder="Search tickets ..." />
         <TicketSortSelect
           options={[
@@ -34,6 +38,10 @@ export const TicketsList = async ({
       ) : (
         <Placeholder label="No tickets found" />
       )}
+
+      <div className="w-full max-w-[420px]">
+        <TicketPagination paginatedTicketMetadata={ticketsMetaData} />
+      </div>
     </div>
   )
 }
