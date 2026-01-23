@@ -1,4 +1,3 @@
-import { getAuth } from "@/features/auth/queries/get-auth"
 import { CardCompact } from "@/components/card-compact"
 
 import { CommentWithMetaData } from "../types"
@@ -11,9 +10,7 @@ type CommentProps = {
   comments?: CommentWithMetaData[]
 }
 
-export const Comments = async ({ ticketId, comments = [] }: CommentProps) => {
-  const { user } = await getAuth()
-
+export const Comments = ({ ticketId, comments = [] }: CommentProps) => {
   return (
     <>
       <CardCompact
@@ -27,7 +24,7 @@ export const Comments = async ({ ticketId, comments = [] }: CommentProps) => {
             key={comment.id}
             comment={comment}
             buttons={[
-              ...(user?.id === comment.userId
+              ...(comment.isOwner
                 ? [<CommentButtonDelete key="0" id={comment.id} />]
                 : []),
             ]}

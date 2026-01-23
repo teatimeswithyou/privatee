@@ -1,3 +1,5 @@
+"use client"
+
 import { Suspense } from "react"
 import Link from "next/link"
 import { Prisma } from "@prisma/client"
@@ -8,8 +10,6 @@ import {
   LucidePencil,
 } from "lucide-react"
 
-import { getAuth } from "@/features/auth/queries/get-auth"
-import { isOwner } from "@/features/auth/utils/is-owner"
 import { Comments } from "@/features/comment/components/comments"
 import { CommentWithMetaData } from "@/features/comment/types"
 import { toCurrencyFromCent } from "@/utils/currency"
@@ -37,18 +37,14 @@ type TicketItemProps = {
         }
       }
     }
-  }>
+  }> & { isOwner: boolean }
   isDetail?: boolean
   comments?: CommentWithMetaData[]
 }
 
-export const TicketItem = async ({
-  ticket,
-  isDetail,
-  comments,
-}: TicketItemProps) => {
-  const { user } = await getAuth()
-  const isTicketOwner = isOwner(user, ticket)
+export const TicketItem = ({ ticket, isDetail, comments }: TicketItemProps) => {
+  const isTicketOwner = ticket.isOwner
+
   const detailButton = (
     <Button variant="outline" asChild size="icon">
       <Link prefetch href={ticketPath(ticket.id)} className="text-sm">
