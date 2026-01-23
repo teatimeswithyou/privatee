@@ -31,7 +31,7 @@ export const upsertTicket = async (
   const { user } = await getAuthOrRedirect()
 
   try {
-    if (!id) {
+    if (id) {
       const ticket = await prisma.ticket.findUnique({
         where: { id },
       })
@@ -47,10 +47,6 @@ export const upsertTicket = async (
       deadline: formData.get("deadline"),
       bounty: formData.get("bounty"),
     })
-
-    // updating a ticket reassigns a new user id. Could be a bug when user updates not his ticket,
-    //  it is changing owner.
-    // TODO: fix this
 
     const dbData = {
       ...data,
