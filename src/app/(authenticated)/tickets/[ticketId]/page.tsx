@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 
+import { getComments } from "@/features/comment/queries/get-comments"
 import { TicketItem } from "@/features/ticket/components/ticket-item"
 import { getTicket } from "@/features/ticket/queries/get-ticket"
 import { homePath } from "@/paths"
@@ -14,7 +15,10 @@ type TicketPageProps = {
 
 const TicketPage = async ({ params }: TicketPageProps) => {
   const { ticketId } = await params
-  const ticket = await getTicket(ticketId)
+  const ticketPromise = getTicket(ticketId)
+  const commentsPromise = getComments(ticketId)
+
+  const [ticket, comments] = await Promise.all([ticketPromise, commentsPromise])
 
   if (!ticket) {
     notFound()
@@ -30,7 +34,7 @@ const TicketPage = async ({ params }: TicketPageProps) => {
       />
       <Separator />
       <div className="flex animate-fade-in-from-top justify-center">
-        <TicketItem ticket={ticket} isDetail />
+        <TicketItem ticket={ticket} isDetail comments={comments} />
       </div>
     </div>
   )

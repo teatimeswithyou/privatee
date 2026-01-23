@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import Link from "next/link"
 import { Prisma } from "@prisma/client"
 import clsx from "clsx"
@@ -10,6 +11,7 @@ import {
 import { getAuth } from "@/features/auth/queries/get-auth"
 import { isOwner } from "@/features/auth/utils/is-owner"
 import { Comments } from "@/features/comment/components/comments"
+import { CommentWithMetaData } from "@/features/comment/types"
 import { toCurrencyFromCent } from "@/utils/currency"
 import { ticketEditPath, ticketPath } from "@/paths"
 import { Button } from "@/components/ui/button"
@@ -20,6 +22,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 
 import { TICKET_ICONS } from "../constants"
 import { TicketMoreMenu } from "./ticket-more-menu"
@@ -36,9 +39,14 @@ type TicketItemProps = {
     }
   }>
   isDetail?: boolean
+  comments?: CommentWithMetaData[]
 }
 
-export const TicketItem = async ({ ticket, isDetail }: TicketItemProps) => {
+export const TicketItem = async ({
+  ticket,
+  isDetail,
+  comments,
+}: TicketItemProps) => {
   const { user } = await getAuth()
   const isTicketOwner = isOwner(user, ticket)
   const detailButton = (
@@ -111,7 +119,19 @@ export const TicketItem = async ({ ticket, isDetail }: TicketItemProps) => {
           )}
         </div>
       </div>
-      {isDetail ? <Comments ticketId={ticket.id} /> : null}
+      {isDetail ? (
+        <Suspense
+          fallback={
+            <div className="flex flex-col gap-y-4">
+              <Skeleton className="h-[250px] w-full" />
+              <Skeleton className="ml-8 h-[80px]" />
+              <Skeleton className="ml-8 h-[80px]" />
+            </div>
+          }
+        >
+          <Comments ticketId={ticket.id} comments={comments} />
+        </Suspense>
+      ) : null}
     </div>
   )
 }
