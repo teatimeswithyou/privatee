@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+
 import { Button } from "@/components/ui/button"
 import { CardCompact } from "@/components/card-compact"
 
@@ -18,12 +20,17 @@ type CommentProps = {
 }
 
 export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
-  const comments = paginatedComments.list
-  const moreComments = paginatedComments.metadata.hasNextPage
+  const [comments, setComments] = useState(paginatedComments.list)
+  const [metadata, setMetadata] = useState(paginatedComments.metadata)
 
   const handleMore = async () => {
-    const result = await getComments(ticketId)
-    console.log("result: ", result)
+    const result = await getComments(ticketId, comments.length)
+    setComments((prev) => [...prev, ...result.list])
+    setMetadata(result.metadata)
+  }
+
+  const handleDeleteComment = (id: string) => {
+    setComments((comments) => comments.filter((comment) => comment.id !== id))
   }
 
   return (
@@ -40,13 +47,19 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
             comment={comment}
             buttons={[
               ...(comment.isOwner
-                ? [<CommentButtonDelete key="0" id={comment.id} />]
+                ? [
+                    <CommentButtonDelete
+                      onDeleteComment={handleDeleteComment}
+                      key="0"
+                      id={comment.id}
+                    />,
+                  ]
                 : []),
             ]}
           />
         ))}
       </div>
-      {moreComments ? (
+      {metadata.hasNextPage ? (
         <div className="ml-8 flex flex-col justify-center">
           <Button variant="ghost" onClick={handleMore}>
             More

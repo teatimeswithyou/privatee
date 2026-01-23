@@ -9,9 +9,13 @@ import { deleteComment } from "../actions/delete-comment"
 
 type CommentButtonDelete = {
   id: string
+  onDeleteComment?: (id: string) => void
 }
 
-export const CommentButtonDelete = ({ id }: CommentButtonDelete) => {
+export const CommentButtonDelete = ({
+  id,
+  onDeleteComment,
+}: CommentButtonDelete) => {
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteComment.bind(null, id),
     trigger: (
@@ -19,6 +23,7 @@ export const CommentButtonDelete = ({ id }: CommentButtonDelete) => {
         <LucideTrash className="h-4 w-4" />
       </Button>
     ),
+    onSuccess: () => onDeleteComment?.(id),
   })
   return (
     <>
