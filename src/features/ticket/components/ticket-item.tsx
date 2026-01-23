@@ -1,6 +1,4 @@
-"use client"
-
-import { Suspense } from "react"
+import { ReactNode, Suspense } from "react"
 import Link from "next/link"
 import { Prisma } from "@prisma/client"
 import clsx from "clsx"
@@ -10,8 +8,6 @@ import {
   LucidePencil,
 } from "lucide-react"
 
-import { Comments } from "@/features/comment/components/comments"
-import { CommentWithMetaData } from "@/features/comment/types"
 import { toCurrencyFromCent } from "@/utils/currency"
 import { ticketEditPath, ticketPath } from "@/paths"
 import { Button } from "@/components/ui/button"
@@ -39,7 +35,7 @@ type TicketItemProps = {
     }
   }> & { isOwner: boolean }
   isDetail?: boolean
-  comments?: CommentWithMetaData[]
+  comments?: ReactNode
 }
 
 export const TicketItem = ({ ticket, isDetail, comments }: TicketItemProps) => {
@@ -125,7 +121,7 @@ export const TicketItem = ({ ticket, isDetail, comments }: TicketItemProps) => {
             </div>
           }
         >
-          <Comments ticketId={ticket.id} comments={comments} />
+          {comments}
         </Suspense>
       ) : null}
     </div>
