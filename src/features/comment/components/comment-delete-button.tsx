@@ -1,6 +1,6 @@
 "use client"
 
-import { LucideTrash } from "lucide-react"
+import { LucideLoaderCircle, LucideTrash } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useConfirmDialog } from "@/components/confirm-dialog"
@@ -18,9 +18,13 @@ export const CommentButtonDelete = ({
 }: CommentButtonDelete) => {
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteComment.bind(null, id),
-    trigger: (
+    trigger: (isPending) => (
       <Button variant="outline" size="icon">
-        <LucideTrash className="h-4 w-4" />
+        {isPending ? (
+          <LucideLoaderCircle className="h-4 w-4 animate-spin" />
+        ) : (
+          <LucideTrash className="h-4 w-4" />
+        )}
       </Button>
     ),
     onSuccess: () => onDeleteComment?.(id),
