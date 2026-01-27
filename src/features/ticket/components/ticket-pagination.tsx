@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { useQueryState, useQueryStates } from "nuqs"
 
+import { PaginatedData } from "@/types/pagination"
 import { Pagination } from "@/components/pagination"
 
 import {
@@ -10,12 +11,10 @@ import {
   paginationParser,
   searchParser,
 } from "../search-params"
+import { TicketWithMetadata } from "../types"
 
 type TicketPaginationProps = {
-  paginatedTicketMetadata: {
-    count: number
-    hasNextPage: boolean
-  }
+  paginatedTicketMetadata: PaginatedData<TicketWithMetadata>["metadata"]
 }
 
 export const TicketPagination = ({

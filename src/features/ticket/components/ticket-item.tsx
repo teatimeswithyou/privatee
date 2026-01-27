@@ -1,6 +1,5 @@
 import { ReactNode, Suspense } from "react"
 import Link from "next/link"
-import { Prisma } from "@prisma/client"
 import clsx from "clsx"
 import {
   LucideExternalLink,
@@ -21,19 +20,11 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 
 import { TICKET_ICONS } from "../constants"
+import { TicketWithMetadata } from "../types"
 import { TicketMoreMenu } from "./ticket-more-menu"
 
 type TicketItemProps = {
-  ticket: Prisma.TicketGetPayload<{
-    include: {
-      user: {
-        select: {
-          id: true
-          username: true
-        }
-      }
-    }
-  }> & { isOwner: boolean }
+  ticket: TicketWithMetadata
   isDetail?: boolean
   comments?: ReactNode
 }

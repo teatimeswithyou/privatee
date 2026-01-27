@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 
+import { PaginatedData } from "@/types/pagination"
 import { Button } from "@/components/ui/button"
 import { CardCompact } from "@/components/card-compact"
 
@@ -13,10 +14,7 @@ import { CommentItem } from "./comment-item"
 
 type CommentProps = {
   ticketId: string
-  paginatedComments: {
-    list: CommentWithMetaData[]
-    metadata: { count: number; hasNextPage: boolean; cursor?: string }
-  }
+  paginatedComments: PaginatedData<CommentWithMetaData>
 }
 
 export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
