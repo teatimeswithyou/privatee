@@ -34,8 +34,8 @@ export const createComment = async (
         ...data,
       },
       include: {
-        user: true
-      }
+        user: true,
+      },
     })
   } catch (error) {
     return fromErrorToActionState(error)
@@ -43,5 +43,8 @@ export const createComment = async (
 
   revalidatePath(ticketPath(ticketId))
 
-  return toActionState("SUCCESS", "Comment created",undefined, {...comment, isOwner: true})
+  return toActionState("SUCCESS", "Comment created", undefined, {
+    ...comment,
+    isOwner: true,
+  })
 }

@@ -15,7 +15,7 @@ type CommentProps = {
   ticketId: string
   paginatedComments: {
     list: CommentWithMetaData[]
-    metadata: { count: number; hasNextPage: boolean }
+    metadata: { count: number; hasNextPage: boolean; cursor?: string }
   }
 }
 
@@ -24,7 +24,7 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
   const [metadata, setMetadata] = useState(paginatedComments.metadata)
 
   const handleMore = async () => {
-    const result = await getComments(ticketId, comments.length)
+    const result = await getComments(ticketId, metadata.cursor)
     setComments((prev) => [...prev, ...result.list])
     setMetadata(result.metadata)
   }

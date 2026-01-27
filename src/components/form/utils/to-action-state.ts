@@ -59,6 +59,6 @@ export const toActionState = (
     fieldErrors: {},
     timestamp: Date.now(),
     payload: formData,
-    data
+    data,
   }
 }
