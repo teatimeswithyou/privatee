@@ -33,12 +33,24 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
     setComments((comments) => comments.filter((comment) => comment.id !== id))
   }
 
+  const handleCreateComment = (comment: CommentWithMetaData | undefined) => {
+    if (!comment) {
+      return null
+    }
+    setComments((comments) => [comment, ...comments])
+  }
+
   return (
     <>
       <CardCompact
         title="Create Comment"
         description="A new comment will be created"
-        content={<CreateCommentForm ticketId={ticketId} />}
+        content={
+          <CreateCommentForm
+            onCommentCreate={handleCreateComment}
+            ticketId={ticketId}
+          />
+        }
       />
       <div className="ml-8 flex flex-col gap-y-2">
         {comments.map((comment) => (
