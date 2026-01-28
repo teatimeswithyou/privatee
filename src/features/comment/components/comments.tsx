@@ -1,9 +1,10 @@
 "use client"
 
+import { useCallback, useEffect } from "react"
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
+import { useInView } from "react-intersection-observer"
 
 import { PaginatedData } from "@/types/pagination"
-import { Button } from "@/components/ui/button"
 import { CardCompact } from "@/components/card-compact"
 
 import { getComments } from "../queries/get-comments"
@@ -20,6 +21,8 @@ type CommentProps = {
 export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
   const queryKey = ["comments", ticketId]
 
+  const { ref, inView } = useInView()
+
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       initialData: { pages: [paginatedComments], pageParams: [undefined] },
@@ -32,9 +35,15 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
 
   const comments = data.pages.flatMap((page) => page.list) ?? []
 
-  const handleMore = () => {
+  const handleMore = useCallback(() => {
     fetchNextPage()
-  }
+  }, [fetchNextPage])
+
+  useEffect(() => {
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      handleMore()
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, handleMore])
 
   const queryClient = useQueryClient()
 
@@ -77,17 +86,11 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
           />
         ))}
       </div>
-      {hasNextPage ? (
-        <div className="ml-8 flex flex-col justify-center">
-          <Button
-            variant="ghost"
-            onClick={handleMore}
-            disabled={isFetchingNextPage}
-          >
-            More
-          </Button>
-        </div>
-      ) : null}
+      <div ref={ref}>
+        {!hasNextPage && (
+          <p className="text-right text-sm italic">No more comments</p>
+        )}
+      </div>
     </>
   )
 }
