@@ -4,7 +4,7 @@ import { SignInForm } from "@/features/auth/components/sign-in-form"
 import { resetPasswordPath, signUpPath } from "@/paths"
 import { CardCompact } from "@/components/card-compact"
 
-const SignUpPage = () => {
+const SignInPage = () => {
   return (
     <div className="flex flex-1 flex-col items-center justify-center">
       <CardCompact
@@ -31,4 +31,4 @@ const SignUpPage = () => {
   )
 }
 
-export default SignUpPage
+export default SignInPage
