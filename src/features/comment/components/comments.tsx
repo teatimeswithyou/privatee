@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
 
 import { PaginatedData } from "@/types/pagination"
 import { Button } from "@/components/ui/button"
@@ -18,24 +18,32 @@ type CommentProps = {
 }
 
 export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
-  const [comments, setComments] = useState(paginatedComments.list)
-  const [metadata, setMetadata] = useState(paginatedComments.metadata)
+  const queryKey = ["comments", ticketId]
 
-  const handleMore = async () => {
-    const result = await getComments(ticketId, metadata.cursor)
-    setComments((prev) => [...prev, ...result.list])
-    setMetadata(result.metadata)
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useInfiniteQuery({
+      initialData: { pages: [paginatedComments], pageParams: [undefined] },
+      queryKey: ["comments", ticketId],
+      queryFn: ({ pageParam }) => getComments(ticketId, pageParam),
+      initialPageParam: undefined as string | undefined,
+      getNextPageParam: (lastPage) =>
+        lastPage.metadata.hasNextPage ? lastPage.metadata.cursor : undefined,
+    })
+
+  const comments = data.pages.flatMap((page) => page.list) ?? []
+
+  const handleMore = () => {
+    fetchNextPage()
   }
 
-  const handleDeleteComment = (id: string) => {
-    setComments((comments) => comments.filter((comment) => comment.id !== id))
+  const queryClient = useQueryClient()
+
+  const handleDeleteComment = () => {
+    queryClient.invalidateQueries({ queryKey })
   }
 
-  const handleCreateComment = (comment: CommentWithMetaData | undefined) => {
-    if (!comment) {
-      return null
-    }
-    setComments((comments) => [comment, ...comments])
+  const handleCreateComment = () => {
+    queryClient.invalidateQueries({ queryKey })
   }
 
   return (
@@ -69,9 +77,13 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
           />
         ))}
       </div>
-      {metadata.hasNextPage ? (
+      {hasNextPage ? (
         <div className="ml-8 flex flex-col justify-center">
-          <Button variant="ghost" onClick={handleMore}>
+          <Button
+            variant="ghost"
+            onClick={handleMore}
+            disabled={isFetchingNextPage}
+          >
             More
           </Button>
         </div>

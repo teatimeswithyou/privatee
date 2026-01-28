@@ -9,6 +9,8 @@ import { ThemeProvider } from "@/components/theme/theme-provider"
 import { Header } from "@/app/_navigation/header"
 import { SideBar } from "@/app/_navigation/sidebar/components/sidebar"
 
+import { ReactQueryProvider } from "./_providers/react-query/react-query-provider"
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -34,20 +36,22 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NuqsAdapter>
-          <ThemeProvider>
-            <Header />
+        <ReactQueryProvider>
+          <NuqsAdapter>
+            <ThemeProvider>
+              <Header />
 
-            <div className="flex h-screen border-collapse overflow-hidden">
-              <SideBar />
-              <main className="flex min-h-screen flex-1 flex-col overflow-y-auto overflow-x-hidden bg-secondary/20 px-8 py-24">
-                {children}
-              </main>
-            </div>
+              <div className="flex h-screen border-collapse overflow-hidden">
+                <SideBar />
+                <main className="flex min-h-screen flex-1 flex-col overflow-y-auto overflow-x-hidden bg-secondary/20 px-8 py-24">
+                  {children}
+                </main>
+              </div>
 
-            <Toaster />
-          </ThemeProvider>
-        </NuqsAdapter>
+              <Toaster />
+            </ThemeProvider>
+          </NuqsAdapter>
+        </ReactQueryProvider>
       </body>
     </html>
   )
