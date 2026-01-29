@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { SignInForm } from "@/features/auth/components/sign-in-form"
-import { resetPasswordPath, signUpPath } from "@/paths"
+import { passwordForgotPath, signUpPath } from "@/paths"
 import { CardCompact } from "@/components/card-compact"
 
 const SignInPage = () => {
@@ -20,7 +20,7 @@ const SignInPage = () => {
 
             <Link
               className="text-sm text-muted-foreground"
-              href={resetPasswordPath()}
+              href={passwordForgotPath()}
             >
               Forgot Password
             </Link>

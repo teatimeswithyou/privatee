@@ -10,7 +10,7 @@ import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state"
 
 import { passwordForgot } from "../actions/password-forgot"
 
-export const ForgotPasswordForm = () => {
+export const PasswordForgotForm = () => {
   const [actionState, action] = useActionState(
     passwordForgot,
     EMPTY_ACTION_STATE
