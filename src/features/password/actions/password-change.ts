@@ -10,9 +10,9 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
+import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
 import { generatePasswordResetLink } from "../generate-password-reset-link"
 import { verifyPasswordHash } from "../utils/hash-and-verify"
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
 
 const passwordChangeSchema = z.object({
   password: z.string().min(6).max(191),

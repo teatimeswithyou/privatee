@@ -9,8 +9,8 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
-import { generatePasswordResetLink } from "../generate-password-reset-link"
 import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
+import { generatePasswordResetLink } from "../generate-password-reset-link"
 
 const passwordForgotSchema = z.object({
   email: z.email().min(1, { error: "Is required" }).max(191),
