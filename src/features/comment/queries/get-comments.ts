@@ -17,7 +17,7 @@ export const getComments = async (ticketId: string, cursor?: string) => {
     },
   }
 
-  let [comments, count] = await prisma.$transaction([
+  const [commentsTrn, count] = await prisma.$transaction([
     prisma.comment.findMany({
       where,
       take: take + 1,
@@ -41,8 +41,8 @@ export const getComments = async (ticketId: string, cursor?: string) => {
     }),
   ])
 
-  const hasNextPage = comments.length > take
-  comments = hasNextPage ? comments.slice(0, -1) : comments
+  const hasNextPage = commentsTrn.length > take
+  const comments = hasNextPage ? commentsTrn.slice(0, -1) : commentsTrn
 
   return {
     list: comments.map((comment) => ({
