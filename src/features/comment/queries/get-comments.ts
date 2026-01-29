@@ -42,7 +42,7 @@ export const getComments = async (ticketId: string, cursor?: string) => {
   ])
 
   const hasNextPage = comments.length > take
-  comments = hasNextPage ? comments.slice(0,-1): comments
+  comments = hasNextPage ? comments.slice(0, -1) : comments
 
   return {
     list: comments.map((comment) => ({
