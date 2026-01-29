@@ -9,11 +9,16 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
+import { generatePasswordResetLink } from "../generate-password-reset-link"
+
 const passwordForgotSchema = z.object({
   email: z.email().min(1, { error: "Is required" }).max(191),
 })
 
-export const passwordForgot = async (_actionState: ActionState, formData: FormData) => {
+export const passwordForgot = async (
+  _actionState: ActionState,
+  formData: FormData
+) => {
   try {
     const { email } = passwordForgotSchema.parse(Object.fromEntries(formData))
     const user = await prisma.user.findUnique({
@@ -23,10 +28,14 @@ export const passwordForgot = async (_actionState: ActionState, formData: FormDa
     if (!user) {
       return toActionState("ERROR", "Incorrect email", formData)
     }
-  // TODO: send email
+
+    const passwordResetLink = await generatePasswordResetLink(user.id)
+
+    // TODO: send email with password reset link
+    console.log("passwordResetLink: ", passwordResetLink)
   } catch (error) {
     return fromErrorToActionState(error, formData)
   }
 
-  return toActionState('SUCCESS', 'Check your email for a reset link')
+  return toActionState("SUCCESS", "Check your email for a reset link")
 }
