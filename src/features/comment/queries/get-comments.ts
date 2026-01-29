@@ -51,7 +51,7 @@ export const getComments = async (ticketId: string, cursor?: string) => {
     })),
     metadata: {
       count,
-      hasNextPage, // TODO: Implement
+      hasNextPage,
       cursor: comments.at(-1)?.id,
     },
   }
