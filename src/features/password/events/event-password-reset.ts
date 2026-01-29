@@ -1,4 +1,4 @@
-import { inngest } from "@/lib/ingest"
+import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 
 import { sendEmailPasswordReset } from "../emails/send-email-password-reset"

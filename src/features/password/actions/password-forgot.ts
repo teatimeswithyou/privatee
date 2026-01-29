@@ -2,15 +2,13 @@
 
 import z from "zod"
 
+import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 import {
   ActionState,
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
-
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
-import { generatePasswordResetLink } from "../generate-password-reset-link"
 
 const passwordForgotSchema = z.object({
   email: z.email().min(1, { error: "Is required" }).max(191),
@@ -30,10 +28,10 @@ export const passwordForgot = async (
       return toActionState("ERROR", "Incorrect email", formData)
     }
 
-    const passwordResetLink = await generatePasswordResetLink(user.id)
-
-    await sendEmailPasswordReset(user.username, user.email, passwordResetLink)
-    console.log("passwordResetLink: ", passwordResetLink)
+    await inngest.send({
+      name: "app/password.password-reset",
+      data: { userId: user.id },
+    })
   } catch (error) {
     return fromErrorToActionState(error, formData)
   }

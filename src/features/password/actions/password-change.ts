@@ -3,6 +3,7 @@
 import z from "zod"
 
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
+import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 import {
   ActionState,
@@ -10,8 +11,6 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
-import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
-import { generatePasswordResetLink } from "../generate-password-reset-link"
 import { verifyPasswordHash } from "../utils/hash-and-verify"
 
 const passwordChangeSchema = z.object({
@@ -44,11 +43,10 @@ export const passwordChange = async (
       return toActionState("ERROR", "Incorrect password", formData)
     }
 
-    const passwordResetLink = await generatePasswordResetLink(auth.user.id)
-
-    await sendEmailPasswordReset(user.username, user.email, passwordResetLink)
-
-    console.log("passwordResetLink: ", passwordResetLink)
+    await inngest.send({
+      name: "app/password.password-reset",
+      data: { userId: user.id },
+    })
   } catch (error) {
     return fromErrorToActionState(error, formData)
   }
