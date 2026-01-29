@@ -8,6 +8,8 @@ export const ticketEditPath = (ticketId: string) =>
 export const signUpPath = () => "/sign-up"
 export const signInPath = () => "/sign-in"
 
+export const emailVerificationPath = () => "/email-verification"
+
 export const accountProfilePath = () => "/account/profile"
 export const accountPasswordPath = () => "/account/password"
 

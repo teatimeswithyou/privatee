@@ -15,6 +15,8 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
+import { generateVerificationCode } from "../utils/generate-email-verification-code"
+
 const signUpSchema = z
   .object({
     username: z
@@ -53,6 +55,10 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
         passwordHash,
       },
     })
+
+    const verificationCode = await generateVerificationCode(user.id, email)
+    console.log("verificationCode: ", verificationCode)
+
     const session = await lucia.createSession(user.id, {})
     const sessionCookie = lucia.createSessionCookie(session.id)
 
