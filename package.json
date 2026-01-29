@@ -14,7 +14,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "postinstall": "prisma generate",
     "prisma:seed": "tsx prisma/seed.ts",
-    "email": "email dev --dir src/features/password/emails/templates"
+    "email": "email dev --dir src/features/password/emails/templates",
+    "inngest": "npx --ignore-scripts=false inngest-cli@latest dev"
   },
   "dependencies": {
     "@lucia-auth/adapter-prisma": "^4.0.1",

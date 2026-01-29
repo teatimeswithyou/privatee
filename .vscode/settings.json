@@ -1,4 +1,7 @@
 {
   "prisma.pinToPrisma6": true,
-  "cSpell.words": ["Ticky"]
+  "cSpell.words": [
+    "inngest",
+    "Ticky"
+  ]
 }
