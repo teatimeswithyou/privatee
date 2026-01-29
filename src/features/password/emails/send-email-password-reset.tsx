@@ -1,0 +1,16 @@
+import { resend } from "@/lib/resend"
+
+import EmailPasswordReset from "./templates/email-password-reset"
+
+export const sendEmailPasswordReset = async (
+  username: string,
+  email: string,
+  passwordResetLink: string
+) => {
+  return await resend.emails.send({
+    from: "no-reply@app.justfuckingusenext.com",
+    to: email,
+    subject: "Password Reset from Ticky",
+    react: <EmailPasswordReset toName={username} url={passwordResetLink} />,
+  })
+}

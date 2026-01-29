@@ -10,6 +10,7 @@ import {
 } from "@/components/form/utils/to-action-state"
 
 import { generatePasswordResetLink } from "../generate-password-reset-link"
+import { sendEmailPasswordReset } from "../emails/send-email-password-reset"
 
 const passwordForgotSchema = z.object({
   email: z.email().min(1, { error: "Is required" }).max(191),
@@ -31,7 +32,7 @@ export const passwordForgot = async (
 
     const passwordResetLink = await generatePasswordResetLink(user.id)
 
-    // TODO: send email with password reset link
+    await sendEmailPasswordReset(user.username, user.email, passwordResetLink)
     console.log("passwordResetLink: ", passwordResetLink)
   } catch (error) {
     return fromErrorToActionState(error, formData)
