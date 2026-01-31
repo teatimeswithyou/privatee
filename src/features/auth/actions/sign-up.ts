@@ -6,6 +6,7 @@ import { hash } from "@node-rs/argon2"
 import { Prisma } from "@prisma/client"
 import z from "zod"
 
+import { inngest } from "@/lib/inngest"
 import { lucia } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
 import { ticketsPath } from "@/paths"
@@ -14,8 +15,6 @@ import {
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
-
-import { generateVerificationCode } from "../utils/generate-email-verification-code"
 
 const signUpSchema = z
   .object({
@@ -56,8 +55,10 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
       },
     })
 
-    const verificationCode = await generateVerificationCode(user.id, email)
-    console.log("verificationCode: ", verificationCode)
+    await inngest.send({
+      name: "app/auth.email-verification",
+      data: { userId: user.id },
+    })
 
     const session = await lucia.createSession(user.id, {})
     const sessionCookie = lucia.createSessionCookie(session.id)
