@@ -14,6 +14,14 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model Organization {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name      String
+  users     User[]
+}
+
 model User {
   id                      String                   @id @default(cuid())
   username                String                   @unique
@@ -25,6 +33,7 @@ model User {
   comments                Comment[]
   passwordResetTokens     PasswordResetToken[]
   emailVerificationTokens EmailVerificationToken[]
+  organization            Organization[]
 }
 
 model EmailVerificationToken {
