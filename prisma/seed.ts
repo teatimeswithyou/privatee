@@ -58,8 +58,8 @@ const seed = async () => {
 
   const dbOrganization = await prisma.organization.create({
     data: {
-      name: 'Organization 1'
-    }
+      name: "Organization 1",
+    },
   })
 
   const passwordHash = await hash("secret")
@@ -74,8 +74,8 @@ const seed = async () => {
   await prisma.membership.create({
     data: {
       userId: dbUsers[0].id,
-      organizationId: dbOrganization.id
-    }
+      organizationId: dbOrganization.id,
+    },
   })
 
   const dbTickets = await prisma.ticket.createManyAndReturn({
