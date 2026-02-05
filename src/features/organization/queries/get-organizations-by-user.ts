@@ -1,7 +1,7 @@
 import { getAuth } from "@/features/auth/queries/get-auth"
 import { prisma } from "@/lib/prisma"
 
-export const getOrganizationsByUserId = async () => {
+export const getOrganizationsByUser = async () => {
   const { user } = await getAuth()
 
   if (!user) {
@@ -17,9 +17,21 @@ export const getOrganizationsByUserId = async () => {
       },
     },
     include: {
-      memberships: true,
+      memberships: {
+        where: {
+          userId: user.id,
+        },
+      },
+      _count: {
+        select: {
+          memberships: true,
+        },
+      },
     },
   })
 
-  return organizations
+  return organizations.map(({ memberships, ...organization }) => ({
+    ...organization,
+    membershipByUser: memberships[0],
+  }))
 }

@@ -14,7 +14,10 @@ export const emailVerificationResend = async (
   _actionState: ActionState,
   formData: FormData
 ) => {
-  const { user } = await getAuthOrRedirect({ checkEmailVerified: false })
+  const { user } = await getAuthOrRedirect({
+    checkEmailVerified: false,
+    checkOrganization: false,
+  })
 
   try {
     const verificationCode = await generateVerificationCode(user.id, user.email)

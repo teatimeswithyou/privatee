@@ -15,5 +15,7 @@ export const accountPasswordPath = () => "/account/password"
 
 export const organizationsPath = () => "/organization"
 
+export const onboardingPath = () => "/onboarding"
+
 export const passwordResetPath = () => "/password-reset"
 export const passwordForgotPath = () => "/password-forgot"
