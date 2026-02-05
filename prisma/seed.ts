@@ -35,8 +35,8 @@ const users = [
   },
   {
     username: "user",
-    email: "pacremar@ya.ru",
-    emailVerified: false,
+    email: "pacremar@yandex.ru",
+    emailVerified: true,
   },
 ]
 

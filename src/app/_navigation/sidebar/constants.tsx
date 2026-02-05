@@ -1,6 +1,16 @@
-import { LucideBook, LucideCircleUser, LucideLibrary } from "lucide-react"
+import {
+  LucideBook,
+  LucideCircleUser,
+  LucideLibrary,
+  LucideUsers,
+} from "lucide-react"
 
-import { accountProfilePath, homePath, ticketsPath } from "@/paths"
+import {
+  accountProfilePath,
+  homePath,
+  organizationsPath,
+  ticketsPath,
+} from "@/paths"
 
 import { NavItem } from "./types"
 
@@ -20,6 +30,11 @@ export const navItems: NavItem[] = [
     title: "Account",
     icon: <LucideCircleUser />,
     href: accountProfilePath(),
+  },
+  {
+    title: "Organizations",
+    icon: <LucideUsers />,
+    href: organizationsPath(),
   },
 ]
 
