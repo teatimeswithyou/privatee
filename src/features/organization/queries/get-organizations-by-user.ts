@@ -16,6 +16,9 @@ export const getOrganizationsByUser = async () => {
         },
       },
     },
+    orderBy: {
+      createdAt: "asc",
+    },
     include: {
       memberships: {
         where: {
