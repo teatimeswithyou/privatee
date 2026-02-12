@@ -20,7 +20,13 @@ import { getOrganizationsByUser } from "../queries/get-organizations-by-user"
 import { OrganizationDeleteButton } from "./organization-delete-button"
 import { OrganizationSwitchButton } from "./organization-switch-button"
 
-export const OrganizationsList = async () => {
+type OrganizationsListProps = {
+  limitedAccess?: boolean
+}
+
+export const OrganizationsList = async ({
+  limitedAccess = false,
+}: OrganizationsListProps) => {
   const organizations = await getOrganizationsByUser()
 
   const hasActive = organizations.some((org) => org.membershipByUser.isActive)
@@ -77,9 +83,9 @@ export const OrganizationsList = async () => {
             const buttons = (
               <>
                 {switchButton}
-                {detailButton}
-                {editButton}
-                {deleteButton}
+                {limitedAccess ? null : detailButton}
+                {limitedAccess ? null : editButton}
+                {limitedAccess ? null : deleteButton}
               </>
             )
 

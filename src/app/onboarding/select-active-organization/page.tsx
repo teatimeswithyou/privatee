@@ -33,7 +33,7 @@ const SelectActiveOrganizationPage = async () => {
       />
 
       <Suspense fallback={<Spinner />}>
-        <OrganizationsList />
+        <OrganizationsList limitedAccess />
       </Suspense>
     </div>
   )
