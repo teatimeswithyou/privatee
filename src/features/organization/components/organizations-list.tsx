@@ -15,11 +15,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { SubmitButton } from "@/components/form/submit-button"
 
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user"
+import { OrganizationSwitchButton } from "./organization-switch-button"
 
 export const OrganizationsList = async () => {
   const organizations = await getOrganizationsByUser()
+
+  const hasActive = organizations.some((org) => org.membershipByUser.isActive)
 
   return (
     <>
@@ -35,10 +39,26 @@ export const OrganizationsList = async () => {
         </TableHeader>
         <TableBody>
           {organizations.map((org) => {
+            const isActive = org.membershipByUser.isActive
             const switchButton = (
-              <Button variant="outline" size="icon">
-                <LucideArrowLeftRight className="h-4 w-4" />
-              </Button>
+              <OrganizationSwitchButton
+                organizationId={org.id}
+                trigger={
+                  <SubmitButton
+                    variant={
+                      !hasActive
+                        ? "secondary"
+                        : isActive
+                          ? "default"
+                          : "outline"
+                    }
+                    label={
+                      !hasActive ? "Activate" : isActive ? "Active" : "Switch"
+                    }
+                    icon={<LucideArrowLeftRight />}
+                  />
+                }
+              />
             )
             const detailButton = (
               <Button variant="outline" size="icon">
