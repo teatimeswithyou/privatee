@@ -23,29 +23,30 @@ export const switchOrganization = async (organizationId: string) => {
       return toActionState("ERROR", "Not a member of this organization")
     }
 
-    await prisma.membership.updateMany({
-      where: {
-        userId: user.id,
-        organizationId: {
-          not: organizationId,
-        },
-      },
-      data: {
-        isActive: false,
-      },
-    })
-
-    await prisma.membership.update({
-      where: {
-        organizationId_userId: {
-          organizationId,
+    await prisma.$transaction([
+      prisma.membership.updateMany({
+        where: {
           userId: user.id,
+          organizationId: {
+            not: organizationId,
+          },
         },
-      },
-      data: {
-        isActive: true,
-      },
-    })
+        data: {
+          isActive: false,
+        },
+      }),
+      prisma.membership.update({
+        where: {
+          organizationId_userId: {
+            organizationId,
+            userId: user.id,
+          },
+        },
+        data: {
+          isActive: true,
+        },
+      }),
+    ])
   } catch (error) {
     return fromErrorToActionState(error)
   }
