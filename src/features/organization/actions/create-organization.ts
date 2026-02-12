@@ -43,7 +43,7 @@ export const createOrganization = async (
         },
       })
 
-      trn.membership.updateMany({
+      await trn.membership.updateMany({
         where: {
           userId: user.id,
           organizationId: {

@@ -3,7 +3,6 @@ import {
   LucideArrowLeftRight,
   LucideExternalLink,
   LucidePencil,
-  LucideTrash,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -18,6 +17,7 @@ import {
 import { SubmitButton } from "@/components/form/submit-button"
 
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user"
+import { OrganizationDeleteButton } from "./organization-delete-button"
 import { OrganizationSwitchButton } from "./organization-switch-button"
 
 export const OrganizationsList = async () => {
@@ -71,9 +71,7 @@ export const OrganizationsList = async () => {
               </Button>
             )
             const deleteButton = (
-              <Button variant="destructive" size="icon">
-                <LucideTrash className="h-4 w-4" />
-              </Button>
+              <OrganizationDeleteButton organizationId={org.id} />
             )
 
             const buttons = (
