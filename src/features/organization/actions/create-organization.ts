@@ -5,7 +5,6 @@ import z from "zod"
 
 import { setCookieByKey } from "@/actions/cookies"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
-import { lucia } from "@/lib/lucia"
 import { prisma } from "@/lib/prisma"
 import { ticketsPath } from "@/paths"
 import {
@@ -34,6 +33,7 @@ export const createOrganization = async (
         memberships: {
           create: {
             userId: user.id,
+            isActive: false,
           },
         },
       },
