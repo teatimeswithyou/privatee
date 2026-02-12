@@ -17,6 +17,8 @@ export const organizationsPath = () => "/organization"
 export const organizationsCreatesPath = () => "/organization/create"
 
 export const onboardingPath = () => "/onboarding"
+export const selectActiveOrganizationPath = () =>
+  "/onboarding/select-active-organization"
 
 export const passwordResetPath = () => "/password-reset"
 export const passwordForgotPath = () => "/password-forgot"

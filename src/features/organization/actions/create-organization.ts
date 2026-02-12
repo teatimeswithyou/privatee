@@ -20,22 +20,37 @@ export const createOrganization = async (
   _actionState: ActionState,
   formData: FormData
 ) => {
-  const { user } = await getAuthOrRedirect({ checkOrganization: false })
+  const { user } = await getAuthOrRedirect({
+    checkOrganization: false,
+    checkActiveOrganization: false,
+  })
 
   try {
     const data = createOrganizationSchema.parse({
       name: formData.get("name"),
     })
 
-    await prisma.organization.create({
+    const organization = await prisma.organization.create({
       data: {
         ...data,
         memberships: {
           create: {
             userId: user.id,
-            isActive: false,
+            isActive: true,
           },
         },
+      },
+    })
+
+    await prisma.membership.updateMany({
+      where: {
+        userId: user.id,
+        organizationId: {
+          not: organization.id,
+        },
+      },
+      data: {
+        isActive: false,
       },
     })
   } catch (error) {
