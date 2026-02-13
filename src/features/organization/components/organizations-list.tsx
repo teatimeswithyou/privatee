@@ -52,7 +52,7 @@ export const OrganizationsList = async ({
           {organizations.map((org) => {
             const isActive = org.membershipByUser.isActive
 
-            const isAdmin = org.membershipByUser.memberShipRole === "ADMIN"
+            const isAdmin = org.membershipByUser.membershipRole === "ADMIN"
 
             const renderPlaceholderButton = (button: ReactNode) =>
               isAdmin ? (
@@ -123,7 +123,7 @@ export const OrganizationsList = async ({
                   {format(org.membershipByUser.joinedAt, "yyyy-MM-dd, HH:mm")}
                 </TableCell>
                 <TableCell>{org._count.memberships}</TableCell>
-                <TableCell>{org.membershipByUser.memberShipRole}</TableCell>
+                <TableCell>{org.membershipByUser.membershipRole}</TableCell>
                 <TableCell className="flex justify-end gap-x-2">
                   {buttons}
                 </TableCell>

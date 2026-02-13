@@ -29,7 +29,7 @@ model Membership {
   userId         String
   isActive       Boolean
 
-  memberShipRole MembershipRole @default(MEMBER)
+  membershipRole MembershipRole @default(MEMBER)
   joinedAt       DateTime       @default(now())
 
   @@id(name: "membershipId", [organizationId, userId])

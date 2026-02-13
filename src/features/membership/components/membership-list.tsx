@@ -48,7 +48,7 @@ export const MembershipList = async ({
             <MembershipMoreMenu
               userId={membership.userId}
               organizationId={membership.organizationId}
-              membershipRole={membership.memberShipRole}
+              membershipRole={membership.membershipRole}
             />
           )
 
@@ -73,7 +73,7 @@ export const MembershipList = async ({
                   <LucideBan />
                 )}
               </TableCell>
-              <TableCell>{membership.memberShipRole}</TableCell>
+              <TableCell>{membership.membershipRole}</TableCell>
               <TableCell className="flex justify-end gap-x-2">
                 {buttons}
               </TableCell>

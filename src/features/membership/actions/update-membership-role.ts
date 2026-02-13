@@ -1,17 +1,17 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { MembershipRole } from "@prisma/client"
 
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { prisma } from "@/lib/prisma"
+import { membershipsPath } from "@/paths"
 import {
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
 import { getMemberships } from "../queries/get-memberships"
-import { revalidatePath } from "next/cache"
-import { membershipsPath } from "@/paths"
 
 export const updateMembershipRole = async ({
   organizationId,
@@ -36,9 +36,9 @@ export const updateMembershipRole = async ({
 
   // check if last admin
   const adminMemberships = memberships.filter(
-    (membership) => membership.memberShipRole === "ADMIN"
+    (membership) => membership.membershipRole === "ADMIN"
   )
-  const removesAdmin = targetMembership.memberShipRole === "ADMIN"
+  const removesAdmin = targetMembership.membershipRole === "ADMIN"
   const isLastAdmin = adminMemberships.length <= 1
 
   if (removesAdmin && isLastAdmin)
@@ -56,7 +56,7 @@ export const updateMembershipRole = async ({
         },
       },
       data: {
-        memberShipRole: membershipRole,
+        membershipRole,
       },
     })
   } catch (error) {

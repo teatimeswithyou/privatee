@@ -77,13 +77,13 @@ const seed = async () => {
         userId: dbUsers[0].id,
         organizationId: dbOrganization.id,
         isActive: true,
-        memberShipRole: "ADMIN",
+        membershipRole: "ADMIN",
       },
       {
         userId: dbUsers[1].id,
         organizationId: dbOrganization.id,
         isActive: false,
-        memberShipRole: "MEMBER",
+        membershipRole: "MEMBER",
       },
     ],
   })

@@ -41,9 +41,9 @@ export const deleteMembership = async ({
   // check if user is deleting last admin
 
   const adminMemberships = memberships.filter(
-    (membership) => membership.memberShipRole === "ADMIN"
+    (membership) => membership.membershipRole === "ADMIN"
   )
-  const removesAdmin = targetMembership.memberShipRole === "ADMIN"
+  const removesAdmin = targetMembership.membershipRole === "ADMIN"
   const isLastAdmin = adminMemberships.length <= 1
 
   if (removesAdmin && isLastAdmin)
@@ -59,7 +59,7 @@ export const deleteMembership = async ({
   )
 
   const isMyself = user.id === userId
-  const isAdmin = myMembership?.memberShipRole === "ADMIN"
+  const isAdmin = myMembership?.membershipRole === "ADMIN"
 
   if (!isMyself && !isAdmin) {
     return toActionState("ERROR", "You can only delete memberships as an admin")
