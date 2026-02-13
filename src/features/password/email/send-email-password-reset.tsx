@@ -1,6 +1,6 @@
-import { resend } from "@/lib/resend"
+import EmailPasswordReset from "@/email/templates/email-password-reset"
 
-import EmailPasswordReset from "./templates/email-password-reset"
+import { resend } from "@/lib/resend"
 
 export const sendEmailPasswordReset = async (
   username: string,

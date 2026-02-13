@@ -10,11 +10,11 @@
     "lint:fix": "next lint --fix",
     "preview": "next build && next start",
     "typecheck": "tsc --noEmit",
-    "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
+    "format:fix": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "postinstall": "prisma generate",
     "prisma:seed": "tsx prisma/seed.ts",
-    "email": "email dev --dir src/features",
+    "email": "email dev --dir src/email/",
     "inngest": "npx --ignore-scripts=false inngest-cli@latest dev"
   },
   "dependencies": {
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.1",
-    "@react-email/preview-server": "^5.2.5",
+    "@react-email/preview-server": "5.2.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -74,7 +74,7 @@
     "prettier": "^3.5.1",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "prisma": "^6.19.0",
-    "react-email": "5.2.5",
+    "react-email": "5.2.6",
     "tailwindcss": "^3.4.1",
     "tsx": "^4.21.0",
     "typescript": "^5"

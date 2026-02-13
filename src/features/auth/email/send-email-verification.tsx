@@ -1,6 +1,6 @@
-import { resend } from "@/lib/resend"
+import EmailVerification from "@/email/templates/email-verification"
 
-import EmailVerification from "./templates/email-verification"
+import { resend } from "@/lib/resend"
 
 export const sendEmailVerification = async (
   username: string,
