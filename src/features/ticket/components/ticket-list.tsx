@@ -8,16 +8,20 @@ import { TicketSearchInput } from "./ticket-search-input"
 import { TicketSortSelect } from "./ticket-sort-select"
 
 type TicketsListProps = {
-  userId?: string
   searchParams: ParsedSearchParams
+
+  userId?: string
+  byOrganization?: boolean
 }
 
 export const TicketsList = async ({
   userId,
   searchParams,
+  byOrganization = false,
 }: TicketsListProps) => {
   const { list: tickets, metadata: ticketsMetaData } = await getTickets(
     userId,
+    byOrganization,
     searchParams
   )
 

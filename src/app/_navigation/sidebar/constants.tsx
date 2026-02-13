@@ -1,5 +1,6 @@
 import {
   LucideBook,
+  LucideBookCopy,
   LucideCircleUser,
   LucideLibrary,
   LucideUsers,
@@ -9,6 +10,7 @@ import {
   accountProfilePath,
   homePath,
   organizationsPath,
+  ticketsByOrganizationPath,
   ticketsPath,
 } from "@/paths"
 
@@ -16,12 +18,17 @@ import { NavItem } from "./types"
 
 export const navItems: NavItem[] = [
   {
-    title: "All tickets",
+    title: "All Tickets",
     icon: <LucideLibrary />,
     href: homePath(),
   },
   {
-    title: "My tickets",
+    title: "Our Tickets",
+    icon: <LucideBookCopy />,
+    href: ticketsByOrganizationPath(),
+  },
+  {
+    title: "My Tickets",
     icon: <LucideBook />,
     href: ticketsPath(),
   },
