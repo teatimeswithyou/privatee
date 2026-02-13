@@ -63,7 +63,7 @@ export const deleteMembership = async ({
   const isMyself = user.id === userId
   const isAdmin = myMembership?.memberShipRole === "ADMIN"
 
-  if (!myMembership && !isAdmin) {
+  if (!isMyself && !isAdmin) {
     return toActionState("ERROR", "You can only delete memberships as an admin")
   }
 
