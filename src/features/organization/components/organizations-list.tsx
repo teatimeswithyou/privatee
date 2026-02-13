@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { format } from "date-fns/format"
 import {
   LucideArrowLeftRight,
@@ -5,6 +6,7 @@ import {
   LucidePencil,
 } from "lucide-react"
 
+import { membershipsPath } from "@/paths"
 import { Button } from "@/components/ui/button"
 import {
   Table,
@@ -68,7 +70,9 @@ export const OrganizationsList = async ({
             )
             const detailButton = (
               <Button variant="outline" size="icon">
-                <LucideExternalLink className="h-4 w-4" />
+                <Link href={membershipsPath(org.id)}>
+                  <LucideExternalLink className="h-4 w-4" />
+                </Link>
               </Button>
             )
             const editButton = (

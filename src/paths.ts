@@ -16,6 +16,9 @@ export const accountPasswordPath = () => "/account/password"
 export const organizationsPath = () => "/organization"
 export const organizationsCreatesPath = () => "/organization/create"
 
+export const membershipsPath = (organizationId: string) =>
+  `/organization/${organizationId}/memberships`
+
 export const onboardingPath = () => "/onboarding"
 export const selectActiveOrganizationPath = () =>
   "/onboarding/select-active-organization"
