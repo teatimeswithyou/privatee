@@ -1,3 +1,4 @@
+import { ReactNode } from "react"
 import Link from "next/link"
 import { format } from "date-fns/format"
 import {
@@ -50,6 +51,16 @@ export const OrganizationsList = async ({
         <TableBody>
           {organizations.map((org) => {
             const isActive = org.membershipByUser.isActive
+
+            const isAdmin = org.membershipByUser.memberShipRole === "ADMIN"
+
+            const renderPlaceholderButton = (button: ReactNode) =>
+              isAdmin ? (
+                button
+              ) : (
+                <Button size="icon" disabled className="disabled:opacity-0" />
+              )
+
             const switchButton = (
               <OrganizationSwitchButton
                 organizationId={org.id}
@@ -97,10 +108,10 @@ export const OrganizationsList = async ({
             const buttons = (
               <>
                 {switchButton}
-                {limitedAccess ? null : detailButton}
-                {limitedAccess ? null : editButton}
+                {limitedAccess ? null : renderPlaceholderButton(detailButton)}
+                {limitedAccess ? null : renderPlaceholderButton(editButton)}
                 {limitedAccess ? null : leaveButton}
-                {limitedAccess ? null : deleteButton}
+                {limitedAccess ? null : renderPlaceholderButton(deleteButton)}
               </>
             )
 
