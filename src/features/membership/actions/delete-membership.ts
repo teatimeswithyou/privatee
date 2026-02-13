@@ -9,15 +9,13 @@ import {
 
 import { getMemberships } from "../queries/get-memberships"
 
-type deleteMembershipProps = {
-  organizationId: string
-  userId: string
-}
-
 export const deleteMembership = async ({
   organizationId,
   userId,
-}: deleteMembershipProps) => {
+}: {
+  organizationId: string
+  userId: string
+}) => {
   const { user } = await getAuthOrRedirect()
   const memberships = (await getMemberships(organizationId)) ?? []
 

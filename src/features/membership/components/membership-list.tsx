@@ -12,6 +12,7 @@ import {
 
 import { getMemberships } from "../queries/get-memberships"
 import { MembershipDeleteButton } from "./membership-delete-button"
+import { MembershipMoreMenu } from "./membership-more-menu"
 
 type MembershipListProps = {
   organizationId: string
@@ -42,7 +43,21 @@ export const MembershipList = async ({
               userId={membership.userId}
             />
           )
-          const buttons = <>{deleteButton}</>
+
+          const membershipMoreMenu = (
+            <MembershipMoreMenu
+              userId={membership.userId}
+              organizationId={membership.organizationId}
+              membershipRole={membership.memberShipRole}
+            />
+          )
+
+          const buttons = (
+            <>
+              {membershipMoreMenu}
+              {deleteButton}
+            </>
+          )
 
           return (
             <TableRow key={membership.userId}>
