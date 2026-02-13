@@ -1,6 +1,6 @@
 "use server"
 
-import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
+import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect"
 import { prisma } from "@/lib/prisma"
 import {
   fromErrorToActionState,
@@ -10,7 +10,7 @@ import {
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user"
 
 export const deleteOrganization = async (organizationId: string) => {
-  await getAuthOrRedirect()
+  await getAdminOrRedirect(organizationId)
   try {
     const organizations = await getOrganizationsByUser()
     const canDelete = organizations.some((org) => org.id === organizationId)

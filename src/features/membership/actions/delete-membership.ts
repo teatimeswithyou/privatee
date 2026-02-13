@@ -18,17 +18,53 @@ export const deleteMembership = async ({
   organizationId,
   userId,
 }: deleteMembershipProps) => {
-  await getAuthOrRedirect()
+  const { user } = await getAuthOrRedirect()
+  const memberships = (await getMemberships(organizationId)) ?? []
 
-  const memberships = getMemberships(organizationId)
-
-  const isLastMembership = (await (memberships ?? ["1"])).length === 1
+  // Check if it's the last membership
+  const isLastMembership = memberships.length <= 1
 
   if (isLastMembership) {
     return toActionState(
       "ERROR",
       "You can't delete the last membership of an organization"
     )
+  }
+
+  // Check if Membership exists
+  const targetMembership = memberships.find(
+    (membership) => membership.userId === userId
+  )
+
+  if (!targetMembership) {
+    return toActionState("ERROR", "Membership not found")
+  }
+
+  // check if user is deleting last admin
+
+  const adminMemberships = memberships.filter(
+    (membership) => membership.memberShipRole === "ADMIN"
+  )
+  const removesAdmin = targetMembership.memberShipRole === "ADMIN"
+  const isLastAdmin = adminMemberships.length <= 1
+
+  if (removesAdmin && isLastAdmin)
+    return toActionState(
+      "ERROR",
+      "You cannot delete the last admin of an organization"
+    )
+
+  // check if user has right to delete membership
+
+  const myMembership = memberships.find(
+    (membership) => membership.userId === user.id
+  )
+
+  const isMyself = user.id === userId
+  const isAdmin = myMembership?.memberShipRole === "ADMIN"
+
+  if (!myMembership && !isAdmin) {
+    return toActionState("ERROR", "You can only delete memberships as an admin")
   }
 
   try {
@@ -44,5 +80,10 @@ export const deleteMembership = async ({
     return fromErrorToActionState(error)
   }
 
-  return toActionState("SUCCESS", "The Membership has been deleted")
+  return toActionState(
+    "SUCCESS",
+    isMyself
+      ? "You have left the organization"
+      : "The membership has been deleted"
+  )
 }
