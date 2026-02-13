@@ -92,6 +92,7 @@ const seed = async () => {
     data: tickets.map((ticket, idx) => ({
       ...ticket,
       userId: dbUsers[idx % 2].id,
+      organizationId: dbOrganization.id,
     })),
   })
 
