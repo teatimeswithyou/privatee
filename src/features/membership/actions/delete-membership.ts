@@ -34,7 +34,7 @@ export const deleteMembership = async ({
   try {
     await prisma.membership.delete({
       where: {
-        organizationId_userId: {
+        membershipId: {
           organizationId,
           userId,
         },

@@ -37,7 +37,7 @@ export const switchOrganization = async (organizationId: string) => {
       }),
       prisma.membership.update({
         where: {
-          organizationId_userId: {
+          membershipId: {
             organizationId,
             userId: user.id,
           },

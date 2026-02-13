@@ -30,6 +30,7 @@ export const MembershipList = async ({
           <TableHead>Email</TableHead>
           <TableHead>Joined At</TableHead>
           <TableHead>Verified Email</TableHead>
+          <TableHead>My Role</TableHead>
           <TableHead />
         </TableRow>
       </TableHeader>
@@ -57,6 +58,7 @@ export const MembershipList = async ({
                   <LucideBan />
                 )}
               </TableCell>
+              <TableCell>{membership.memberShipRole}</TableCell>
               <TableCell className="flex justify-end gap-x-2">
                 {buttons}
               </TableCell>

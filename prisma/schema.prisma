@@ -29,11 +29,17 @@ model Membership {
   userId         String
   isActive       Boolean
 
-  joinedAt DateTime @default(now())
+  memberShipRole MembershipRole @default(MEMBER)
+  joinedAt       DateTime       @default(now())
 
-  @@id([organizationId, userId])
+  @@id(name: "membershipId", [organizationId, userId])
   @@index([organizationId])
   @@index([userId])
+}
+
+enum MembershipRole {
+  ADMIN
+  MEMBER
 }
 
 model User {

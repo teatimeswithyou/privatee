@@ -43,6 +43,7 @@ export const OrganizationsList = async ({
             <TableHead>Name</TableHead>
             <TableHead>Joined At</TableHead>
             <TableHead>Members</TableHead>
+            <TableHead>Role</TableHead>
             <TableHead></TableHead>
           </TableRow>
         </TableHeader>
@@ -111,6 +112,7 @@ export const OrganizationsList = async ({
                   {format(org.membershipByUser.joinedAt, "yyyy-MM-dd, HH:mm")}
                 </TableCell>
                 <TableCell>{org._count.memberships}</TableCell>
+                <TableCell>{org.membershipByUser.memberShipRole}</TableCell>
                 <TableCell className="flex justify-end gap-x-2">
                   {buttons}
                 </TableCell>
