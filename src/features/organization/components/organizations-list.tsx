@@ -6,6 +6,7 @@ import {
   LucidePencil,
 } from "lucide-react"
 
+import { MembershipDeleteButton } from "@/features/membership/components/membership-delete-button"
 import { membershipsPath } from "@/paths"
 import { Button } from "@/components/ui/button"
 import {
@@ -68,6 +69,14 @@ export const OrganizationsList = async ({
                 }
               />
             )
+
+            const leaveButton = (
+              <MembershipDeleteButton
+                organizationId={org.id}
+                userId={org.membershipByUser.userId}
+              />
+            )
+
             const detailButton = (
               <Button variant="outline" size="icon">
                 <Link href={membershipsPath(org.id)}>
@@ -89,6 +98,7 @@ export const OrganizationsList = async ({
                 {switchButton}
                 {limitedAccess ? null : detailButton}
                 {limitedAccess ? null : editButton}
+                {limitedAccess ? null : leaveButton}
                 {limitedAccess ? null : deleteButton}
               </>
             )
