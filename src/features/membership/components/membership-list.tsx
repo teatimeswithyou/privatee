@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table"
 
 import { getMemberships } from "../queries/get-memberships"
+import { MembershipDeleteButton } from "./membership-delete-button"
 
 type MembershipListProps = {
   organizationId: string
@@ -34,7 +35,13 @@ export const MembershipList = async ({
       </TableHeader>
       <TableBody>
         {memberships.map((membership) => {
-          const buttons = <></>
+          const deleteButton = (
+            <MembershipDeleteButton
+              organizationId={membership.organizationId}
+              userId={membership.userId}
+            />
+          )
+          const buttons = <>{deleteButton}</>
 
           return (
             <TableRow key={membership.userId}>

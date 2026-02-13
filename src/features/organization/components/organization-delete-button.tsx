@@ -22,7 +22,7 @@ export const OrganizationDeleteButton = ({
     trigger: (isPending) => (
       <Button variant="destructive" size="icon">
         {isPending ? (
-          <LucideLoaderCircle className="h-4 w-4" />
+          <LucideLoaderCircle className="h-4 w-4 animate-spin" />
         ) : (
           <LucideTrash className="h-4 w-4" />
         )}
