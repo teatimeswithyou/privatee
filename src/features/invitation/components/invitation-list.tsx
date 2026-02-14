@@ -56,7 +56,10 @@ export const InvitationsList = async ({
                 <TableCell>
                   {format(invitation.createdAt, "yyyy-MM-dd, HH:mm")}
                 </TableCell>
-                <TableCell>{invitation.invitedByUser?.username}</TableCell>
+                <TableCell>
+                  {invitation.invitedByUser?.username} (
+                  {invitation.invitedByUser?.email})
+                </TableCell>
                 <TableCell className="flex justify-end gap-x-2">
                   {buttons}
                 </TableCell>

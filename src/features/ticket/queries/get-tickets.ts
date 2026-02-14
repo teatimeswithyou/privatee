@@ -65,7 +65,7 @@ export const getTickets = async (
         permissions: {
           canDeleteTicket:
             isOwner(user, ticket) &&
-            organization?.membershipByUser.canDeleteTicket,
+            !!organization?.membershipByUser.canDeleteTicket,
         },
       }
     }),
