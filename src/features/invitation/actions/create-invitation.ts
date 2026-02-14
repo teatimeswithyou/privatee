@@ -4,16 +4,18 @@ import { revalidatePath } from "next/cache"
 import z from "zod"
 
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect"
+import { prisma } from "@/lib/prisma"
 import { invitationsPath } from "@/paths"
 import {
   ActionState,
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
-import { prisma } from "@/lib/prisma"
+
+import { generateInvitationLink } from "../utils/generate-invitation-link"
 
 const createInvitationSchema = z.object({
-  email: z.email().min(1, {error: "Is required"}).max(191)
+  email: z.email().min(1, { error: "Is required" }).max(191),
 })
 
 export const createInvitation = async (
@@ -21,7 +23,7 @@ export const createInvitation = async (
   _actionState: ActionState,
   formData: FormData
 ) => {
-  await getAdminOrRedirect(organizationId)
+  const { user } = await getAdminOrRedirect(organizationId)
 
   try {
     const { email } = createInvitationSchema.parse({
@@ -32,16 +34,23 @@ export const createInvitation = async (
       where: {
         organizationId,
         user: {
-          email
-        }
-      }
+          email,
+        },
+      },
     })
 
     if (targetMembership) {
       return toActionState("ERROR", "User already in organization")
     }
 
-    // TODO: invite by email
+    const emailInvitationLink = await generateInvitationLink({
+      invitedByUserId: user.id,
+      organizationId,
+      email,
+    })
+
+    // TODO: send to email
+    console.log("emailInvitationLink: ", emailInvitationLink)
   } catch (error) {
     return fromErrorToActionState(error)
   }
