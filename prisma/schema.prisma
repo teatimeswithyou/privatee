@@ -33,6 +33,9 @@ model Membership {
   membershipRole MembershipRole @default(MEMBER)
   joinedAt       DateTime       @default(now())
 
+  // permissions
+  canDeleteTicket Boolean @default(true)
+
   @@id(name: "membershipId", [organizationId, userId])
   @@index([organizationId])
   @@index([userId])

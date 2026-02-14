@@ -13,6 +13,7 @@ import {
 import { getMemberships } from "../queries/get-memberships"
 import { MembershipDeleteButton } from "./membership-delete-button"
 import { MembershipMoreMenu } from "./membership-more-menu"
+import { PermissionToggle } from "./permission-toggle"
 
 type MembershipListProps = {
   organizationId: string
@@ -31,12 +32,14 @@ export const MembershipList = async ({
           <TableHead>Email</TableHead>
           <TableHead>Joined At</TableHead>
           <TableHead>Verified Email</TableHead>
-          <TableHead>My Role</TableHead>
+          <TableHead>Role</TableHead>
+          <TableHead>Can delete ticket?</TableHead>
           <TableHead />
         </TableRow>
       </TableHeader>
       <TableBody>
         {memberships.map((membership) => {
+          console.log("membership: ", membership)
           const deleteButton = (
             <MembershipDeleteButton
               organizationId={membership.organizationId}
@@ -74,6 +77,14 @@ export const MembershipList = async ({
                 )}
               </TableCell>
               <TableCell>{membership.membershipRole}</TableCell>
+              <TableCell>
+                <PermissionToggle
+                  userId={membership.userId}
+                  organizationId={membership.organizationId}
+                  permissionKey="canDeleteTicket"
+                  permissionValue={membership.canDeleteTicket}
+                />
+              </TableCell>
               <TableCell className="flex justify-end gap-x-2">
                 {buttons}
               </TableCell>
