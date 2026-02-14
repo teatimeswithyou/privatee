@@ -2,7 +2,7 @@ import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 
 import { sendEmailPasswordReset } from "../email/send-email-password-reset"
-import { generatePasswordResetLink } from "../generate-password-reset-link"
+import { generatePasswordResetLink } from "../utils/generate-password-reset-link"
 
 export type PasswordResetEventArgs = {
   data: {
