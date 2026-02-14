@@ -1,11 +1,13 @@
 import { EventSchemas, Inngest } from "inngest"
 
 import { EmailVerificationEventArgs } from "@/features/auth/events/email-verification-event"
+import { InvitationCreateEventArgs } from "@/features/invitation/events/invitation-create-event"
 import { PasswordResetEventArgs } from "@/features/password/events/password-reset-event"
 
 type Events = {
   "app/password.password-reset": PasswordResetEventArgs
   "app/auth.email-verification": EmailVerificationEventArgs
+  "app/invitation.created": InvitationCreateEventArgs
 }
 
 export const inngest = new Inngest({

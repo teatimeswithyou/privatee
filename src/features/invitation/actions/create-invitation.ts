@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache"
 import z from "zod"
 
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect"
+import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 import { invitationsPath } from "@/paths"
 import {
@@ -11,8 +12,6 @@ import {
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
-
-import { generateInvitationLink } from "../utils/generate-invitation-link"
 
 const createInvitationSchema = z.object({
   email: z.email().min(1, { error: "Is required" }).max(191),
@@ -43,14 +42,10 @@ export const createInvitation = async (
       return toActionState("ERROR", "User already in organization")
     }
 
-    const emailInvitationLink = await generateInvitationLink({
-      invitedByUserId: user.id,
-      organizationId,
-      email,
+    await inngest.send({
+      name: "app/invitation.created",
+      data: { userId: user.id, organizationId: organizationId, email },
     })
-
-    // TODO: send to email
-    console.log("emailInvitationLink: ", emailInvitationLink)
   } catch (error) {
     return fromErrorToActionState(error)
   }

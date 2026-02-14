@@ -1,10 +1,15 @@
 import { serve } from "inngest/next"
 
 import { emailVerificationEvent } from "@/features/auth/events/email-verification-event"
+import { invitationCreateEvent } from "@/features/invitation/events/invitation-create-event"
 import { passwordResetEvent } from "@/features/password/events/password-reset-event"
 import { inngest } from "@/lib/inngest"
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
-  functions: [passwordResetEvent, emailVerificationEvent],
+  functions: [
+    passwordResetEvent,
+    emailVerificationEvent,
+    invitationCreateEvent,
+  ],
 })
