@@ -1,4 +1,4 @@
-import EmailPasswordReset from "@/email/templates/email-password-reset"
+import EmailPasswordReset from "@/email/password/email-password-reset"
 
 import { resend } from "@/lib/resend"
 

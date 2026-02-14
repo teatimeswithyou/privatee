@@ -33,10 +33,11 @@ export const updateTicketStatus = async (id: string, status: TicketStatus) => {
         status,
       },
     })
-    revalidatePath(ticketsPath())
   } catch (e) {
     return fromErrorToActionState(e)
   }
+
+  revalidatePath(ticketsPath())
 
   return toActionState("SUCCESS", "Status updated")
 }

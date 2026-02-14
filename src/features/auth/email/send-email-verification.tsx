@@ -1,4 +1,4 @@
-import EmailVerification from "@/email/templates/email-verification"
+import EmailVerification from "@/email/auth/email-verification"
 
 import { resend } from "@/lib/resend"
 

@@ -35,7 +35,7 @@ export const deleteComment = async (id: string) => {
       },
     })
   } catch (error) {
-    fromErrorToActionState(error)
+    return fromErrorToActionState(error)
   }
 
   revalidatePath(ticketPath(comment.ticketId))
