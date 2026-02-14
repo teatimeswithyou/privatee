@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 
 import { InvitationsList } from "@/features/invitation/components/invitation-list"
+import { InvitationCreateButton } from "@/features/invitation/components/invitatition-create-button"
 import { Heading } from "@/components/heading"
 import { Spinner } from "@/components/spinner"
 
@@ -19,6 +20,7 @@ const InvitationPage = async ({ params }: InvitationsPageProps) => {
         title="Invitations"
         description="Manage your organization's invitations"
         tabs={<OrganizationBreadcrumbs />}
+        actions={<InvitationCreateButton organizationId={organizationId} />}
       />
 
       <Suspense fallback={<Spinner />}>
