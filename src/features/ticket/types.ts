@@ -9,4 +9,4 @@ export type TicketWithMetadata = Prisma.TicketGetPayload<{
       }
     }
   }
-}> & { isOwner: boolean }
+}> & { isOwner: boolean; permissions: { canDeleteTicket: boolean } }
