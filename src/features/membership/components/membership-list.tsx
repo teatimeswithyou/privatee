@@ -39,7 +39,6 @@ export const MembershipList = async ({
       </TableHeader>
       <TableBody>
         {memberships.map((membership) => {
-          console.log("membership: ", membership)
           const deleteButton = (
             <MembershipDeleteButton
               organizationId={membership.organizationId}
