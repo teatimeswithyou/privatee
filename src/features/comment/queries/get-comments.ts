@@ -7,7 +7,6 @@ import { prisma } from "@/lib/prisma"
 export const getComments = async (ticketId: string, cursor?: string) => {
   const { user } = await getAuth()
 
-  // const skip = offset ?? 0
   const take = 2
 
   const where = {
@@ -27,6 +26,7 @@ export const getComments = async (ticketId: string, cursor?: string) => {
             username: true,
           },
         },
+        attachments: true,
       },
       orderBy: [
         {

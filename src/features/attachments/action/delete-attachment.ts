@@ -62,5 +62,5 @@ export const deleteAttachment = async (id: string) => {
     return fromErrorToActionState(error)
   }
 
-  return toActionState("SUCCESS", "Attachment(s) uploaded")
+  return toActionState("SUCCESS", "Attachment(s) deleted")
 }

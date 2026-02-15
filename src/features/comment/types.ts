@@ -7,5 +7,6 @@ export type CommentWithMetaData = Prisma.CommentGetPayload<{
         username: true
       }
     }
+    attachments: true
   }
 }> & { isOwner: boolean }

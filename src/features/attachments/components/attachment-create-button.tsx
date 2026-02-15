@@ -21,11 +21,13 @@ import { AttachmentCreateForm } from "./attachment-create-form"
 type AttachmentCreateButtonProps = {
   entity: AttachmentEntity
   entityId: string
+  onCreateAttachment?: () => void
 }
 
 export const AttachmentCreateButton = ({
   entity,
   entityId,
+  onCreateAttachment,
 }: AttachmentCreateButtonProps) => {
   const [open, setOpen] = useState(false)
 
@@ -33,6 +35,8 @@ export const AttachmentCreateButton = ({
     setOpen(false)
   }
   const handleSuccess = () => {
+    onCreateAttachment?.()
+
     setOpen(false)
   }
 

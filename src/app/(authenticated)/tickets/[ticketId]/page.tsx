@@ -42,17 +42,17 @@ const TicketPage = async ({ params }: TicketPageProps) => {
         <TicketItem
           ticket={ticket}
           isDetail
-          comments={
-            <Comments
-              ticketId={ticket.id}
-              paginatedComments={paginatedComments}
-            />
-          }
           attachments={
             <Attachments
               entityId={ticket.id}
               entity="TICKET"
               isOwner={ticket.isOwner}
+            />
+          }
+          comments={
+            <Comments
+              ticketId={ticket.id}
+              paginatedComments={paginatedComments}
             />
           }
         />

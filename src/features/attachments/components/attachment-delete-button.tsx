@@ -10,9 +10,13 @@ import { deleteAttachment } from "../action/delete-attachment"
 
 type AttachmentDeleteButtonProps = {
   id: string
+  onDeleteAttachment?: (id: string) => void
 }
 
-export const AttachmentDeleteButton = ({ id }: AttachmentDeleteButtonProps) => {
+export const AttachmentDeleteButton = ({
+  id,
+  onDeleteAttachment,
+}: AttachmentDeleteButtonProps) => {
   const router = useRouter()
 
   const [deleteButton, deleteDialog] = useConfirmDialog({
@@ -27,6 +31,8 @@ export const AttachmentDeleteButton = ({ id }: AttachmentDeleteButtonProps) => {
       </Button>
     ),
     onSuccess: () => {
+      onDeleteAttachment?.(id)
+
       router.refresh()
     },
   })

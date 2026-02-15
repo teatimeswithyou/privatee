@@ -24,6 +24,8 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
     onDeleteComment,
     onCreateComment,
     fetchNextPage,
+    onCreateAttachment,
+    onDeleteAttachment,
   } = usePaginatedComments(ticketId, paginatedComments)
 
   const { ref, inView } = useInView()
@@ -48,7 +50,12 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
       />
 
       <div className="ml-8 flex flex-col gap-y-2">
-        <CommentList comments={comments} onDeleteComment={onDeleteComment} />
+        <CommentList
+          comments={comments}
+          onDeleteComment={onDeleteComment}
+          onCreateAttachment={onCreateAttachment}
+          onDeleteAttachment={onDeleteAttachment}
+        />
       </div>
 
       <div ref={ref}>
