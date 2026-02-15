@@ -7,11 +7,11 @@ import { useInView } from "react-intersection-observer"
 import { PaginatedData } from "@/types/pagination"
 import { CardCompact } from "@/components/card-compact"
 
-import { getComments } from "../queries/get-comments"
-import { CommentWithMetaData } from "../types"
-import { CreateCommentForm } from "./comment-create-form"
-import { CommentButtonDelete } from "./comment-delete-button"
-import { CommentItem } from "./comment-item"
+import { getComments } from "../../queries/get-comments"
+import { CommentWithMetaData } from "../../types"
+import { CreateCommentForm } from "../comment-create-form"
+import { CommentButtonDelete } from "../comment-delete-button"
+import { CommentItem } from "../comment-item"
 
 type CommentProps = {
   ticketId: string
