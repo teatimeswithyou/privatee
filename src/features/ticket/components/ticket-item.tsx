@@ -1,4 +1,4 @@
-import { ReactNode, Suspense } from "react"
+import React, { ReactNode, Suspense } from "react"
 import Link from "next/link"
 import clsx from "clsx"
 import {
@@ -26,10 +26,16 @@ import { TicketMoreMenu } from "./ticket-more-menu"
 type TicketItemProps = {
   ticket: TicketWithMetadata
   isDetail?: boolean
+  attachments?: ReactNode
   comments?: ReactNode
 }
 
-export const TicketItem = ({ ticket, isDetail, comments }: TicketItemProps) => {
+export const TicketItem = ({
+  ticket,
+  isDetail,
+  attachments,
+  comments,
+}: TicketItemProps) => {
   const isTicketOwner = ticket.isOwner
 
   const detailButton = (
@@ -112,6 +118,7 @@ export const TicketItem = ({ ticket, isDetail, comments }: TicketItemProps) => {
             </div>
           }
         >
+          {attachments}
           {comments}
         </Suspense>
       ) : null}

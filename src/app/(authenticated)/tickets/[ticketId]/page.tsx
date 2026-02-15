@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 
+import { Attachments } from "@/features/attachments/components/attachments"
 import { Comments } from "@/features/comment/components/comments"
 import { getComments } from "@/features/comment/queries/get-comments"
 import { TicketItem } from "@/features/ticket/components/ticket-item"
@@ -46,6 +47,9 @@ const TicketPage = async ({ params }: TicketPageProps) => {
               ticketId={ticket.id}
               paginatedComments={paginatedComments}
             />
+          }
+          attachments={
+            <Attachments ticketId={ticket.id} isOwner={ticket.isOwner} />
           }
         />
       </div>

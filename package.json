@@ -18,6 +18,7 @@
     "inngest": "npx --ignore-scripts=false inngest-cli@latest dev"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.990.0",
     "@lucia-auth/adapter-prisma": "^4.0.1",
     "@node-rs/argon2": "^2.0.2",
     "@oslojs/crypto": "^1.0.1",
