@@ -1,5 +1,6 @@
 import { serve } from "inngest/next"
 
+import { attachmentDeleteEvent } from "@/features/attachments/events/event-attachment-deleted"
 import { emailVerificationEvent } from "@/features/auth/events/email-verification-event"
 import { invitationCreateEvent } from "@/features/invitation/events/invitation-create-event"
 import { passwordResetEvent } from "@/features/password/events/password-reset-event"
@@ -11,5 +12,6 @@ export const { GET, POST, PUT } = serve({
     passwordResetEvent,
     emailVerificationEvent,
     invitationCreateEvent,
+    attachmentDeleteEvent,
   ],
 })

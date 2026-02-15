@@ -7,6 +7,7 @@ declare global {
       AWS_BUCKET_NAME: string
       AWS_REGION: string
       AWS_ENDPOINT: string
+      AWS_BUCKET_NAME: string
     }
   }
 }
