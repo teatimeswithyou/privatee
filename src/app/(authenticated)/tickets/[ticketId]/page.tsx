@@ -49,7 +49,11 @@ const TicketPage = async ({ params }: TicketPageProps) => {
             />
           }
           attachments={
-            <Attachments ticketId={ticket.id} isOwner={ticket.isOwner} />
+            <Attachments
+              entityId={ticket.id}
+              entity="TICKET"
+              isOwner={ticket.isOwner}
+            />
           }
         />
       </div>

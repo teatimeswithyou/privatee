@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import { AttachmentEntity } from "@prisma/client"
 
 import { Input } from "@/components/ui/input"
 import { FieldError } from "@/components/form/field-error"
@@ -12,16 +13,19 @@ import { createAttachments } from "../action/create-attachments"
 import { ACCEPTED } from "../constants"
 
 type AttachmentCreateFormProps = {
-  ticketId: string
+  entityId: string
+  entity: AttachmentEntity
 }
 
 export const AttachmentCreateForm = ({
-  ticketId,
+  entityId,
+  entity,
 }: AttachmentCreateFormProps) => {
   const [actionState, action] = useActionState(
-    createAttachments.bind(null, ticketId),
+    createAttachments.bind(null, { entityId, entity }),
     EMPTY_ACTION_STATE
   )
+
   return (
     <Form action={action} actionState={actionState}>
       <Input

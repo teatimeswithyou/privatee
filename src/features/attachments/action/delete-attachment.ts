@@ -1,16 +1,15 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
-
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner"
 import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
-import { ticketPath } from "@/paths"
 import {
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
+
+import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
 
 export const deleteAttachment = async (id: string) => {
   const { user } = await getAuthOrRedirect()
@@ -22,10 +21,20 @@ export const deleteAttachment = async (id: string) => {
       },
       include: {
         ticket: true,
+        comment: {
+          include: {
+            ticket: true,
+          },
+        },
       },
     })
 
-    if (!isOwner(user, attachment.ticket)) {
+    const subject = attachment.ticket ?? attachment.comment
+
+    if (!subject) {
+      return toActionState("ERROR", "Subject not found")
+    }
+    if (!isOwner(user, subject)) {
       return toActionState("ERROR", "Not the owner of this this")
     }
 
@@ -34,14 +43,17 @@ export const deleteAttachment = async (id: string) => {
         id,
       },
     })
-
-    revalidatePath(ticketPath(attachment.ticketId))
+    const organizationId = getOrganizationIdByAttachment(
+      attachment.entity,
+      subject
+    )
 
     await inngest.send({
       name: "app/attachment.deleted",
       data: {
-        organizationId: attachment.ticket.organizationId,
-        ticketId: attachment.ticketId,
+        organizationId,
+        entityId: subject.id,
+        entity: attachment.entity,
         fileName: attachment.name,
         attachmentId: id,
       },

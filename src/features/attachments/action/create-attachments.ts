@@ -2,13 +2,13 @@
 
 import { revalidatePath } from "next/cache"
 import { PutObjectCommand } from "@aws-sdk/client-s3"
+import { AttachmentEntity } from "@prisma/client"
 import z from "zod"
 
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner"
 import { prisma } from "@/lib/prisma"
 import { s3 } from "@/utils/s3"
-import { ticketPath } from "@/paths"
 import {
   ActionState,
   fromErrorToActionState,
@@ -16,6 +16,8 @@ import {
 } from "@/components/form/utils/to-action-state"
 
 import { ACCEPTED, MAX_SIZE } from "../constants"
+import { isComment, isTicket } from "../types"
+import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
 import { generateS3Key } from "../utils/generateS3Key"
 import { sizeInMB } from "../utils/size"
 
@@ -35,24 +37,44 @@ const createAttachmentsSchema = z.object({
     .refine((files) => files.length !== 0, "File is Required"),
 })
 
+type CreateAttachmentsArgs = { entity: AttachmentEntity; entityId: string }
+
 export const createAttachments = async (
-  ticketId: string,
+  { entity, entityId }: CreateAttachmentsArgs,
   _actionState: ActionState,
   formData: FormData
 ) => {
   const { user } = await getAuthOrRedirect()
 
-  const ticket = await prisma.ticket.findUnique({
-    where: {
-      id: ticketId,
-    },
-  })
+  let subject
 
-  if (!ticket) {
-    return toActionState("ERROR", "Ticket not found")
+  switch (entity) {
+    case "TICKET":
+      subject = await prisma.ticket.findUnique({
+        where: {
+          id: entityId,
+        },
+      })
+      break
+    case "COMMENT":
+      subject = await prisma.comment.findUnique({
+        where: {
+          id: entityId,
+        },
+        include: {
+          ticket: true,
+        },
+      })
+      break
+    default:
+      return toActionState("ERROR", "Subject not found")
   }
 
-  if (!isOwner(user, ticket)) {
+  if (!subject) {
+    return toActionState("ERROR", "Subject not found")
+  }
+
+  if (!isOwner(user, subject)) {
     return toActionState("ERROR", "Not the owner of this ticket")
   }
 
@@ -67,16 +89,21 @@ export const createAttachments = async (
       const attachment = await prisma.attachment.create({
         data: {
           name: file.name,
-          ticketId,
+          entity,
+          ...(entity === "TICKET" ? { ticketId: entityId } : {}),
+          ...(entity === "COMMENT" ? { ticketId: entityId } : {}),
         },
       })
+
+      const organizationId = getOrganizationIdByAttachment(entity, subject)
 
       await s3.send(
         new PutObjectCommand({
           Bucket: process.env.AWS_BUCKET_NAME,
           Key: generateS3Key({
-            organizationId: ticket.organizationId,
-            ticketId,
+            organizationId,
+            entityId,
+            entity,
             attachmentId: attachment.id,
             fileName: file.name,
           }),
@@ -89,7 +116,18 @@ export const createAttachments = async (
     return fromErrorToActionState(error)
   }
 
-  revalidatePath(ticketPath(ticketId))
+  switch (entity) {
+    case "TICKET":
+      if (isTicket(subject)) {
+        revalidatePath(subject.id)
+      }
+      break
+    case "COMMENT":
+      if (isComment(subject)) {
+        revalidatePath(subject.ticket.id)
+      }
+      break
+  }
 
   return toActionState("SUCCESS", "Attachment(s) uploaded")
 }
