@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { ReactNode, useActionState } from "react"
 import { AttachmentEntity } from "@prisma/client"
 
 import { Input } from "@/components/ui/input"
@@ -15,11 +15,15 @@ import { ACCEPTED } from "../constants"
 type AttachmentCreateFormProps = {
   entityId: string
   entity: AttachmentEntity
+  buttons?: ReactNode
+  onSuccess?: () => void
 }
 
 export const AttachmentCreateForm = ({
   entityId,
   entity,
+  buttons,
+  onSuccess,
 }: AttachmentCreateFormProps) => {
   const [actionState, action] = useActionState(
     createAttachments.bind(null, { entityId, entity }),
@@ -27,7 +31,7 @@ export const AttachmentCreateForm = ({
   )
 
   return (
-    <Form action={action} actionState={actionState}>
+    <Form action={action} actionState={actionState} onSuccess={onSuccess}>
       <Input
         name="files"
         id="files"
@@ -36,8 +40,7 @@ export const AttachmentCreateForm = ({
         accept={ACCEPTED.join(",")}
       />
       <FieldError actionState={actionState} name="files" />
-
-      <SubmitButton label="Upload" />
+      {buttons || <SubmitButton label="Upload" />}
     </Form>
   )
 }

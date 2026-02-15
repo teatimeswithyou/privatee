@@ -91,7 +91,7 @@ export const createAttachments = async (
           name: file.name,
           entity,
           ...(entity === "TICKET" ? { ticketId: entityId } : {}),
-          ...(entity === "COMMENT" ? { ticketId: entityId } : {}),
+          ...(entity === "COMMENT" ? { commentId: entityId } : {}),
         },
       })
 
