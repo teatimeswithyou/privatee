@@ -29,3 +29,6 @@ export const selectActiveOrganizationPath = () =>
 
 export const passwordResetPath = () => "/password-reset"
 export const passwordForgotPath = () => "/password-forgot"
+
+export const attachmentDownloadPath = (attachmentId: string) =>
+  `/api/aws/s3/attachments/${attachmentId}`

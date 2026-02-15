@@ -1,5 +1,9 @@
 import { ReactNode } from "react"
+import Link from "next/link"
 import { Attachment } from "@prisma/client"
+import { LucideArrowUpRightFromSquare } from "lucide-react"
+
+import { attachmentDownloadPath } from "@/paths"
 
 type AttachmentItemProps = {
   attachment: Attachment
@@ -12,7 +16,13 @@ export const AttachmentItem = ({
 }: AttachmentItemProps) => {
   return (
     <div className="flex items-center justify-between">
-      <p className="text-sm">{attachment.name}</p>
+      <Link
+        href={attachmentDownloadPath(attachment.id)}
+        className="flex items-center gap-x-2 truncate text-sm"
+      >
+        <LucideArrowUpRightFromSquare className="h-4 w-4" />
+        {attachment.name}
+      </Link>
       {buttons}
     </div>
   )
