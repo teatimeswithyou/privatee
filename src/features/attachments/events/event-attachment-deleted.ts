@@ -32,7 +32,7 @@ export const attachmentDeleteEvent = inngest.createFunction(
           }),
         })
       )
-    } catch (error) {
+    } catch {
       return { event, body: false }
     }
 

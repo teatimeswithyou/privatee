@@ -7,15 +7,15 @@ import { useConfirmDialog } from "@/components/confirm-dialog"
 
 import { deleteComment } from "../actions/delete-comment"
 
-type CommentButtonDelete = {
+type CommentDeleteButtonProps = {
   id: string
   onDeleteComment?: (id: string) => void
 }
 
-export const CommentButtonDelete = ({
+export const CommentDeleteButton = ({
   id,
   onDeleteComment,
-}: CommentButtonDelete) => {
+}: CommentDeleteButtonProps) => {
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteComment.bind(null, id),
     trigger: (isPending) => (
