@@ -1,17 +1,16 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
-import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
+import { useEffect } from "react"
 import { useInView } from "react-intersection-observer"
 
 import { PaginatedData } from "@/types/pagination"
 import { CardCompact } from "@/components/card-compact"
 
-import { getComments } from "../../queries/get-comments"
 import { CommentWithMetaData } from "../../types"
 import { CreateCommentForm } from "../comment-create-form"
 import { CommentButtonDelete } from "../comment-delete-button"
 import { CommentItem } from "../comment-item"
+import { usePaginatedComments } from "./use-paginated-comments"
 
 type CommentProps = {
   ticketId: string
@@ -19,41 +18,21 @@ type CommentProps = {
 }
 
 export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
-  const queryKey = ["comments", ticketId]
-
+  const {
+    comments,
+    hasNextPage,
+    isFetchingNextPage,
+    onDeleteComment,
+    onCreateComment,
+    fetchNextPage,
+  } = usePaginatedComments(ticketId, paginatedComments)
   const { ref, inView } = useInView()
-
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useInfiniteQuery({
-      initialData: { pages: [paginatedComments], pageParams: [undefined] },
-      queryKey: ["comments", ticketId],
-      queryFn: ({ pageParam }) => getComments(ticketId, pageParam),
-      initialPageParam: undefined as string | undefined,
-      getNextPageParam: (lastPage) =>
-        lastPage.metadata.hasNextPage ? lastPage.metadata.cursor : undefined,
-    })
-
-  const comments = data.pages.flatMap((page) => page.list) ?? []
-
-  const handleMore = useCallback(() => {
-    fetchNextPage()
-  }, [fetchNextPage])
 
   useEffect(() => {
     if (inView && hasNextPage && !isFetchingNextPage) {
-      handleMore()
+      fetchNextPage()
     }
-  }, [inView, hasNextPage, isFetchingNextPage, handleMore])
-
-  const queryClient = useQueryClient()
-
-  const handleDeleteComment = () => {
-    queryClient.invalidateQueries({ queryKey })
-  }
-
-  const handleCreateComment = () => {
-    queryClient.invalidateQueries({ queryKey })
-  }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
   return (
     <>
@@ -62,7 +41,7 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
         description="A new comment will be created"
         content={
           <CreateCommentForm
-            onCommentCreate={handleCreateComment}
+            onCommentCreate={onCreateComment}
             ticketId={ticketId}
           />
         }
@@ -76,7 +55,7 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
               ...(comment.isOwner
                 ? [
                     <CommentButtonDelete
-                      onDeleteComment={handleDeleteComment}
+                      onDeleteComment={onDeleteComment}
                       key="0"
                       id={comment.id}
                     />,
