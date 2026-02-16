@@ -1,9 +1,9 @@
 import { PutObjectCommand } from "@aws-sdk/client-s3"
 import { AttachmentEntity } from "@prisma/client"
 
-import { prisma } from "@/lib/prisma"
 import { s3 } from "@/utils/s3"
 
+import { attachmentData } from "../data"
 import { AttachmentSubject } from "../types"
 import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
 import { generateS3Key } from "../utils/generateS3Key"
@@ -26,13 +26,10 @@ export const createAttachments = async ({
     for (const file of files) {
       const buffer = Buffer.from(await file.arrayBuffer())
 
-      const attachment = await prisma.attachment.create({
-        data: {
-          name: file.name,
-          entity,
-          ...(entity === "TICKET" ? { ticketId: entityId } : {}),
-          ...(entity === "COMMENT" ? { commentId: entityId } : {}),
-        },
+      const attachment = await attachmentData.createAttachment({
+        name: file.name,
+        entity,
+        entityId,
       })
 
       attachments.push(attachment)
