@@ -2,7 +2,12 @@
 
 import { useParams, usePathname } from "next/navigation"
 
-import { invitationsPath, membershipsPath, organizationsPath } from "@/paths"
+import {
+  credentialsPath,
+  invitationsPath,
+  membershipsPath,
+  organizationsPath,
+} from "@/paths"
 import { BreadCrumbs } from "@/components/breadcrumbs"
 
 export const OrganizationBreadcrumbs = () => {
@@ -12,7 +17,8 @@ export const OrganizationBreadcrumbs = () => {
   const title = {
     memberships: "Memberships" as const,
     invitations: "Invitations" as const,
-  }[pathName.split("/").at(-1) as "memberships" | "invitations"]
+    credentials: "Credentials" as const,
+  }[pathName.split("/").at(-1) as "memberships" | "invitations" | "credentials"]
 
   return (
     <BreadCrumbs
@@ -32,6 +38,10 @@ export const OrganizationBreadcrumbs = () => {
             {
               title: "Invitations",
               href: invitationsPath(params.organizationId),
+            },
+            {
+              title: "Credentials",
+              href: credentialsPath(params.organizationId),
             },
           ],
         },

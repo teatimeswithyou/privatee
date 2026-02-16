@@ -23,7 +23,7 @@ export const AccountDropdown = ({ user }: AccountDropdownProps) => {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Avatar>
+          <Avatar className="cursor-pointer">
             <AvatarFallback>{user.username[0].toUpperCase()}</AvatarFallback>
           </Avatar>
         </DropdownMenuTrigger>
@@ -31,13 +31,13 @@ export const AccountDropdown = ({ user }: AccountDropdownProps) => {
           <DropdownMenuLabel>My account</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuItem asChild>
-            <Link href={accountProfilePath()}>
+            <Link className="cursor-pointer" href={accountProfilePath()}>
               <LucideUser className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem asChild>
-            <Link href={accountPasswordPath()}>
+            <Link className="cursor-pointer" href={accountPasswordPath()}>
               <LucideUser className="mr-2 h-4 w-4" />
               <span>Password</span>
             </Link>

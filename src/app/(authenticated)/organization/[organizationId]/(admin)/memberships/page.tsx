@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { InvitationCreateButton } from "@/features/invitation/components/invitatition-create-button"
+import { InvitationCreateButton } from "@/features/invitation/components/invitation-create-button"
 import { MembershipList } from "@/features/membership/components/membership-list"
 import { Heading } from "@/components/heading"
 import { Spinner } from "@/components/spinner"
