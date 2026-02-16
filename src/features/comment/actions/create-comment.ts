@@ -52,7 +52,7 @@ export const createComment = async (
     const subject = attachmentSubjectDTO.fromComment(comment)
 
     if (!subject) {
-      throw new Error()
+      return toActionState("ERROR", "Comment not created")
     }
 
     await attachmentService.createAttachments({

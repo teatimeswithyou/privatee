@@ -20,7 +20,7 @@ export const createAttachments = async ({
   entityId,
   files,
 }: CreateAttachmentsArgs) => {
-  let attachments = []
+  const attachments = []
   try {
     for (const file of files) {
       const buffer = Buffer.from(await file.arrayBuffer())
