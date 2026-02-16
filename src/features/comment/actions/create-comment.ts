@@ -3,10 +3,10 @@
 import { revalidatePath } from "next/cache"
 import z from "zod"
 
+import { attachmentSubjectDTO } from "@/features/attachments/dto"
 import { filesSchema } from "@/features/attachments/schema/files"
 import { attachmentService } from "@/features/attachments/service"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
-import { prisma } from "@/lib/prisma"
 import { ticketPath } from "@/paths"
 import {
   ActionState,
@@ -49,8 +49,14 @@ export const createComment = async (
       },
     })
 
+    const subject = attachmentSubjectDTO.fromComment(comment)
+
+    if (!subject) {
+      throw new Error()
+    }
+
     await attachmentService.createAttachments({
-      subject: comment,
+      subject,
       entity: "COMMENT",
       entityId: comment.id,
       files,

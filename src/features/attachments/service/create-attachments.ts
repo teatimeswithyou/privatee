@@ -4,12 +4,11 @@ import { AttachmentEntity } from "@prisma/client"
 import { s3 } from "@/utils/s3"
 
 import { attachmentData } from "../data"
-import { AttachmentSubject } from "../types"
-import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
+import { attachmentSubjectDTO } from "../dto"
 import { generateS3Key } from "../utils/generateS3Key"
 
 type CreateAttachmentsArgs = {
-  subject: AttachmentSubject
+  subject: attachmentSubjectDTO.Type
   entity: AttachmentEntity
   entityId: string
   files: File[]
@@ -34,13 +33,11 @@ export const createAttachments = async ({
 
       attachments.push(attachment)
 
-      const organizationId = getOrganizationIdByAttachment(entity, subject)
-
       await s3.send(
         new PutObjectCommand({
           Bucket: process.env.AWS_BUCKET_NAME,
           Key: generateS3Key({
-            organizationId,
+            organizationId: subject.organizationId,
             entityId,
             entity,
             attachmentId: attachment.id,

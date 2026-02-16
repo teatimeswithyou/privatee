@@ -2,19 +2,23 @@ import { AttachmentEntity } from "@prisma/client"
 
 import { prisma } from "@/lib/prisma"
 
+import { attachmentSubjectDTO } from "../dto"
+
 export const getAttachmentSubject = async (
   entityId: string,
   entity: AttachmentEntity
 ) => {
   switch (entity) {
     case "TICKET":
-      return await prisma.ticket.findUnique({
+      const ticket = await prisma.ticket.findUnique({
         where: {
           id: entityId,
         },
       })
+
+      return attachmentSubjectDTO.fromTicket(ticket)
     case "COMMENT":
-      return await prisma.comment.findUnique({
+      const comment = await prisma.comment.findUnique({
         where: {
           id: entityId,
         },
@@ -22,6 +26,8 @@ export const getAttachmentSubject = async (
           ticket: true,
         },
       })
+
+      return attachmentSubjectDTO.fromComment(comment)
     default:
       return null
   }

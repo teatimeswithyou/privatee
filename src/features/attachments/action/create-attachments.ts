@@ -14,13 +14,15 @@ import {
 
 import { filesSchema } from "../schema/files"
 import { attachmentService } from "../service/"
-import { isComment, isTicket } from "../types"
 
 const createAttachmentsSchema = z.object({
   files: filesSchema.refine((files) => files.length !== 0, "File is Required"),
 })
 
-type CreateAttachmentsArgs = { entity: AttachmentEntity; entityId: string }
+type CreateAttachmentsArgs = {
+  entity: AttachmentEntity
+  entityId: string
+}
 
 export const createAttachments = async (
   { entity, entityId }: CreateAttachmentsArgs,
@@ -54,18 +56,7 @@ export const createAttachments = async (
     return fromErrorToActionState(error)
   }
 
-  switch (entity) {
-    case "TICKET":
-      if (isTicket(subject)) {
-        revalidatePath(subject.id)
-      }
-      break
-    case "COMMENT":
-      if (isComment(subject)) {
-        revalidatePath(subject.ticket.id)
-      }
-      break
-  }
+  revalidatePath(subject.ticketId)
 
   return toActionState("SUCCESS", "Attachment(s) uploaded")
 }
