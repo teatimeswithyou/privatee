@@ -9,29 +9,26 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
-import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
+import { attachmentData } from "../data"
+import { attachmentSubjectDTO } from "../dto"
 
 export const deleteAttachment = async (id: string) => {
   const { user } = await getAuthOrRedirect()
 
   try {
-    const attachment = await prisma.attachment.findUniqueOrThrow({
-      where: {
-        id,
-      },
-      include: {
-        ticket: true,
-        comment: {
-          include: {
-            ticket: true,
-          },
-        },
-      },
-    })
+    const attachment = await attachmentData.getAttachment(id)
 
-    const subject = attachment.ticket ?? attachment.comment
+    let subject
+    switch (attachment?.entity) {
+      case "TICKET":
+        subject = attachmentSubjectDTO.fromTicket(attachment.ticket)
+        break
+      case "COMMENT":
+        subject = attachmentSubjectDTO.fromComment(attachment.comment)
+        break
+    }
 
-    if (!subject) {
+    if (!subject || !attachment) {
       return toActionState("ERROR", "Subject not found")
     }
     if (!isOwner(user, subject)) {
@@ -43,16 +40,12 @@ export const deleteAttachment = async (id: string) => {
         id,
       },
     })
-    const organizationId = getOrganizationIdByAttachment(
-      attachment.entity,
-      subject
-    )
 
     await inngest.send({
       name: "app/attachment.deleted",
       data: {
-        organizationId,
-        entityId: subject.id,
+        organizationId: subject.organizationId,
+        entityId: subject.entityId,
         entity: attachment.entity,
         fileName: attachment.name,
         attachmentId: id,
