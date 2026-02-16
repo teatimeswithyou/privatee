@@ -3,6 +3,7 @@ import { format } from "date-fns"
 
 import { Card } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { Content } from "@/components/content"
 
 import { CommentWithMetaData } from "../types"
 
@@ -28,7 +29,7 @@ export const CommentItem = ({
             {format(comment.createdAt, "yyyy-MM-dd, HH:mm")}
           </p>
         </div>
-        <p className="whitespace-pre-line">{comment.content}</p>
+        <Content>{comment.content}</Content>
 
         {sections.map((section) => (
           <div key={section.label} className="mt-2 space-y-2">
