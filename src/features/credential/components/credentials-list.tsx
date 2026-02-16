@@ -58,7 +58,7 @@ export const CredentialsList = async ({
                 </TableCell>
                 <TableCell>
                   {credential.lastUsed
-                    ? format(credential.lastUsed, "yyyy-MM-dd, HH:mm")
+                    ? format(credential.lastUsed, "yyyy-MM-dd, HH:mm:ss")
                     : "Never"}
                 </TableCell>
                 <TableCell className="flex justify-end gap-x-2">
