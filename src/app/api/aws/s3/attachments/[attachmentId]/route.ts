@@ -1,10 +1,10 @@
 import { GetObjectCommand } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 
-import { getOrganizationIdByAttachment } from "@/features/attachments/utils/attachment-helper"
+import { attachmentData } from "@/features/attachments/data"
+import { attachmentSubjectDTO } from "@/features/attachments/dto"
 import { generateS3Key } from "@/features/attachments/utils/generateS3Key"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
-import { prisma } from "@/lib/prisma"
 import { s3 } from "@/utils/s3"
 
 export async function GET(
@@ -15,23 +15,19 @@ export async function GET(
 
   const { attachmentId } = await params
 
-  const attachment = await prisma.attachment.findUniqueOrThrow({
-    where: {
-      id: attachmentId,
-    },
-    include: {
-      ticket: true,
-      comment: {
-        include: {
-          ticket: true,
-        },
-      },
-    },
-  })
+  const attachment = await attachmentData.getAttachment(attachmentId)
 
-  const subject = attachment.ticket ?? attachment.comment
+  let subject
+  switch (attachment?.entity) {
+    case "TICKET":
+      subject = attachmentSubjectDTO.fromTicket(attachment.ticket)
+      break
+    case "COMMENT":
+      subject = attachmentSubjectDTO.fromComment(attachment.comment)
+      break
+  }
 
-  if (!subject) {
+  if (!subject || !attachment) {
     throw new Error("Subject not found")
   }
 
@@ -40,12 +36,9 @@ export async function GET(
     new GetObjectCommand({
       Bucket: process.env.AWS_BUCKET_NAME,
       Key: generateS3Key({
-        organizationId: getOrganizationIdByAttachment(
-          attachment.entity,
-          subject
-        ),
-        entityId: subject.id,
-        entity: attachment.entity,
+        organizationId: subject.organizationId,
+        entityId: subject.entityId,
+        entity: subject.entity,
         fileName: attachment.name,
         attachmentId: attachment.id,
       }),
