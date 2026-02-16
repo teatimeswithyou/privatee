@@ -27,6 +27,7 @@ type TicketItemProps = {
   ticket: TicketWithMetadata
   isDetail?: boolean
   attachments?: ReactNode
+  referencedTickets?: ReactNode
   comments?: ReactNode
 }
 
@@ -34,6 +35,7 @@ export const TicketItem = ({
   ticket,
   isDetail,
   attachments,
+  referencedTickets,
   comments,
 }: TicketItemProps) => {
   const isTicketOwner = ticket.isOwner
@@ -119,6 +121,7 @@ export const TicketItem = ({
           }
         >
           {attachments}
+          {referencedTickets}
           {comments}
         </Suspense>
       ) : null}

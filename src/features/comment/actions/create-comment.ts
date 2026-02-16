@@ -7,6 +7,8 @@ import { attachmentSubjectDTO } from "@/features/attachments/dto"
 import { filesSchema } from "@/features/attachments/schema/files"
 import { attachmentService } from "@/features/attachments/service"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
+import { ticketData } from "@/features/ticket/data"
+import { findIdsFromText } from "@/utils/find-ids-from-text"
 import { ticketPath } from "@/paths"
 import {
   ActionState,
@@ -61,6 +63,11 @@ export const createComment = async (
       entityId: comment.id,
       files,
     })
+
+    await ticketData.connectReferencedTickets(
+      ticketId,
+      findIdsFromText("tickets", content)
+    )
   } catch (error) {
     return fromErrorToActionState(error)
   }

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache"
 
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner"
+import { ticketService } from "@/features/ticket/service"
 import { prisma } from "@/lib/prisma"
 import { ticketPath } from "@/paths"
 import {
@@ -34,6 +35,7 @@ export const deleteComment = async (id: string) => {
         id,
       },
     })
+    await ticketService.disconnectReferencedTicketsViaComment(comment)
   } catch (error) {
     return fromErrorToActionState(error)
   }
