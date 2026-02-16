@@ -1,3 +1,5 @@
+import { useTransition } from "react"
+
 import { PaginatedData } from "@/types/pagination"
 
 import { Button } from "./ui/button"
@@ -32,25 +34,31 @@ export const Pagination = ({
 
   const label = `${startOffset} - ${actualEndOffset} of ${count}`
 
+  const [isPending, startTransition] = useTransition()
+
   const handleNextPage = () => {
-    onPagination({
-      ...pagination,
-      page: pagination.page + 1,
-    })
+    startTransition(() =>
+      onPagination({
+        ...pagination,
+        page: pagination.page + 1,
+      })
+    )
   }
 
   const handlePreviousPage = () => {
-    onPagination({
-      ...pagination,
-      page: pagination.page - 1,
-    })
+    startTransition(() =>
+      onPagination({
+        ...pagination,
+        page: pagination.page - 1,
+      })
+    )
   }
 
   const nextButton = (
     <Button
       variant="outline"
       size="sm"
-      disabled={!hasNextPage}
+      disabled={!hasNextPage || isPending}
       onClick={handleNextPage}
     >
       Next
@@ -61,7 +69,7 @@ export const Pagination = ({
     <Button
       variant="outline"
       size="sm"
-      disabled={pagination.page < 1}
+      disabled={pagination.page < 1 || isPending}
       onClick={handlePreviousPage}
     >
       Previous
