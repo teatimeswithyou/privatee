@@ -1,5 +1,5 @@
 import { ReactNode } from "react"
-import { toast } from "sonner"
+import { toast, ToastT } from "sonner"
 
 import { useActionFeedback } from "./hooks/use-action-feedback"
 import { ActionState } from "./utils/to-action-state"
@@ -10,6 +10,7 @@ type FormProps = {
   children: ReactNode
   onSuccess?: (actionState: ActionState) => void
   onError?: (actionState: ActionState) => void
+  toastOptions?: Omit<ToastT, "id">
 }
 
 export const Form = ({
@@ -18,10 +19,11 @@ export const Form = ({
   actionState,
   onSuccess,
   onError,
+  toastOptions,
 }: FormProps) => {
   useActionFeedback(actionState, {
     onSuccess: ({ actionState }) => {
-      toast.success(actionState.message)
+      toast.success(actionState.message, toastOptions)
       onSuccess?.(actionState)
     },
     onError: ({ actionState }) => {

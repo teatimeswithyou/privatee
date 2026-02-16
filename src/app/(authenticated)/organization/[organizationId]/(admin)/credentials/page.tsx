@@ -1,5 +1,9 @@
+import { Suspense } from "react"
+
 import { CredentialCreateButton } from "@/features/credential/components/credential-create-button"
+import { CredentialsList } from "@/features/credential/components/credentials-list"
 import { Heading } from "@/components/heading"
+import { Spinner } from "@/components/spinner"
 
 import { OrganizationBreadcrumbs } from "../_navigation/tabs"
 
@@ -18,6 +22,10 @@ const CredentialsPage = async ({ params }: CredentialsPageProps) => {
         tabs={<OrganizationBreadcrumbs />}
         actions={<CredentialCreateButton organizationId={organizationId} />}
       />
+
+      <Suspense fallback={<Spinner />}>
+        <CredentialsList organizationId={organizationId} />
+      </Suspense>
     </div>
   )
 }
