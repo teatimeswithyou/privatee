@@ -8,6 +8,7 @@ import {
 
 import { sendEmailVerification } from "../email/send-email-verification"
 import { getAuthOrRedirect } from "../queries/get-auth-or-redirect"
+import { canResendVerificationEmail } from "../utils/can-resend-verification-email"
 import { generateVerificationCode } from "../utils/generate-email-verification-code"
 
 export const emailVerificationResend = async (
@@ -21,6 +22,15 @@ export const emailVerificationResend = async (
   })
 
   try {
+    const canResend = await canResendVerificationEmail(user.id)
+
+    if (!canResend) {
+      return toActionState(
+        "ERROR",
+        "You can only resend the verification email once every minute."
+      )
+    }
+
     const verificationCode = await generateVerificationCode(user.id, user.email)
 
     const result = await sendEmailVerification(

@@ -36,7 +36,7 @@ const users = [
   {
     username: "user",
     email: "pacremar@yandex.ru",
-    emailVerified: true,
+    emailVerified: false,
   },
 ]
 
