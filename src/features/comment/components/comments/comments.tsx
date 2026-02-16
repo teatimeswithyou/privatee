@@ -24,7 +24,6 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
     onDeleteComment,
     onCreateComment,
     fetchNextPage,
-    onCreateAttachment,
     onDeleteAttachment,
   } = usePaginatedComments(ticketId, paginatedComments)
 
@@ -53,7 +52,6 @@ export const Comments = ({ ticketId, paginatedComments }: CommentProps) => {
         <CommentList
           comments={comments}
           onDeleteComment={onDeleteComment}
-          onCreateAttachment={onCreateAttachment}
           onDeleteAttachment={onDeleteAttachment}
         />
       </div>

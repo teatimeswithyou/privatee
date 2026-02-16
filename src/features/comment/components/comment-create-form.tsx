@@ -2,6 +2,8 @@
 
 import { useActionState } from "react"
 
+import { ACCEPTED } from "@/features/attachments/constants"
+import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { FieldError } from "@/components/form/field-error"
 import { Form } from "@/components/form/form"
@@ -38,6 +40,15 @@ export const CreateCommentForm = ({
     <Form onSuccess={handleSuccess} actionState={actionState} action={action}>
       <Textarea name="content" placeholder="What's on your mind ..." />
       <FieldError name="content" actionState={actionState} />
+
+      <Input
+        name="files"
+        id="files"
+        type="file"
+        multiple
+        accept={ACCEPTED.join(",")}
+      />
+      <FieldError name="files" actionState={actionState} />
 
       <SubmitButton label="Comment" />
     </Form>
