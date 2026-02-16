@@ -14,6 +14,8 @@ import {
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
+import { commentData } from "../data"
+
 const createCommentSchema = z.object({
   content: z.string().min(1).max(1024),
   files: filesSchema,
@@ -33,16 +35,10 @@ export const createComment = async (
       files: formData.getAll("files"),
     })
 
-    comment = await prisma.comment.create({
-      data: {
-        userId: user.id,
-        ticketId,
-        content,
-      },
-      include: {
-        user: true,
-        ticket: true,
-      },
+    comment = await commentData.createComment({
+      userId: user.id,
+      ticketId,
+      content,
     })
 
     await attachmentService.createAttachments({
