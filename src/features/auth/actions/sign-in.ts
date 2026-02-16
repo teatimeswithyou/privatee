@@ -26,13 +26,12 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
       where: { email },
     })
 
-    if (!user) {
-      return toActionState("ERROR", "Incorrect email or password", formData)
-    }
+    const validPassword = await verify(
+      user ? user.passwordHash : "$argon",
+      password
+    )
 
-    const validPassword = await verify(user.passwordHash, password)
-
-    if (!validPassword) {
+    if (!user || !validPassword) {
       return toActionState("ERROR", "Incorrect email or password", formData)
     }
 
