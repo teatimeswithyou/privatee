@@ -1,40 +1,23 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { PutObjectCommand } from "@aws-sdk/client-s3"
 import { AttachmentEntity } from "@prisma/client"
 import z from "zod"
 
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
 import { isOwner } from "@/features/auth/utils/is-owner"
-import { prisma } from "@/lib/prisma"
-import { s3 } from "@/utils/s3"
 import {
   ActionState,
   fromErrorToActionState,
   toActionState,
 } from "@/components/form/utils/to-action-state"
 
-import { ACCEPTED, MAX_SIZE } from "../constants"
+import { filesSchema } from "../schema/files"
+import { attachmentService } from "../service/"
 import { isComment, isTicket } from "../types"
-import { getOrganizationIdByAttachment } from "../utils/attachment-helper"
-import { generateS3Key } from "../utils/generateS3Key"
-import { sizeInMB } from "../utils/size"
 
 const createAttachmentsSchema = z.object({
-  files: z
-    .custom<FileList>()
-    .transform((files) => Array.from(files))
-    .transform((files) => files.filter((file) => file.size > 0))
-    .refine(
-      (files) => files.every((file) => sizeInMB(file.size) <= MAX_SIZE),
-      `The maximum file size is ${MAX_SIZE}MB`
-    )
-    .refine(
-      (files) => files.every((file) => ACCEPTED.includes(file.type)),
-      "File type is not supported"
-    )
-    .refine((files) => files.length !== 0, "File is Required"),
+  files: filesSchema.refine((files) => files.length !== 0, "File is Required"),
 })
 
 type CreateAttachmentsArgs = { entity: AttachmentEntity; entityId: string }
@@ -46,29 +29,7 @@ export const createAttachments = async (
 ) => {
   const { user } = await getAuthOrRedirect()
 
-  let subject
-
-  switch (entity) {
-    case "TICKET":
-      subject = await prisma.ticket.findUnique({
-        where: {
-          id: entityId,
-        },
-      })
-      break
-    case "COMMENT":
-      subject = await prisma.comment.findUnique({
-        where: {
-          id: entityId,
-        },
-        include: {
-          ticket: true,
-        },
-      })
-      break
-    default:
-      return toActionState("ERROR", "Subject not found")
-  }
+  const subject = await attachmentService.getAttachmentSubject(entityId, entity)
 
   if (!subject) {
     return toActionState("ERROR", "Subject not found")
@@ -83,35 +44,12 @@ export const createAttachments = async (
       files: formData.getAll("files"),
     })
 
-    for (const file of files) {
-      const buffer = Buffer.from(await file.arrayBuffer())
-
-      const attachment = await prisma.attachment.create({
-        data: {
-          name: file.name,
-          entity,
-          ...(entity === "TICKET" ? { ticketId: entityId } : {}),
-          ...(entity === "COMMENT" ? { commentId: entityId } : {}),
-        },
-      })
-
-      const organizationId = getOrganizationIdByAttachment(entity, subject)
-
-      await s3.send(
-        new PutObjectCommand({
-          Bucket: process.env.AWS_BUCKET_NAME,
-          Key: generateS3Key({
-            organizationId,
-            entityId,
-            entity,
-            attachmentId: attachment.id,
-            fileName: file.name,
-          }),
-          Body: buffer,
-          ContentType: file.type,
-        })
-      )
-    }
+    await attachmentService.createAttachments({
+      subject,
+      entity,
+      entityId,
+      files,
+    })
   } catch (error) {
     return fromErrorToActionState(error)
   }
