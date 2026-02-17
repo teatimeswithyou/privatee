@@ -44,7 +44,7 @@ export async function POST(req: Request) {
         handleSubscriptionDeleted(event.data.object)
         break
       default:
-        console.log(`Unhandled event type ${event.type}`)
+        null
     }
 
     return new NextResponse(null, { status: 200 })

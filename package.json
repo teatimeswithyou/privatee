@@ -14,8 +14,8 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "postinstall": "prisma generate",
     "prisma:seed": "tsx prisma/seed.ts",
-    "stripe:seed": "tsx src/lib/stripe/seed.ts",
-    "seed": "npm run prisma:seed && npm run stripe:seed",
+    "stripe:seed": "tsx --env-file=.env src/lib/stripe/seed.ts",
+    "seed": " npm run prisma:seed && npm run stripe:seed",
     "email": "email dev --dir src/email/",
     "inngest": "npx --ignore-scripts=false inngest-cli@latest dev"
   },

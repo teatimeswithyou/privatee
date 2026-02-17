@@ -45,8 +45,6 @@ export const createOrganization = async (
         },
       })
 
-      console.log("createdOrganization: ", createdOrganization)
-
       await trn.membership.updateMany({
         where: {
           userId: user.id,
@@ -59,11 +57,8 @@ export const createOrganization = async (
         },
       })
 
-      console.log("updated membership")
-      console.log("return: ", createdOrganization)
       return createdOrganization
     })
-    console.log("organization: ", organization)
 
     await inngest.send({
       name: "app/organization.created",
