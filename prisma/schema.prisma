@@ -15,22 +15,34 @@ datasource db {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
-  name        String
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name      String
+
   memberships Membership[]
   tickets     Ticket[]
   invitations Invitation[]
   credentials Credential[]
+
+  stripeCustomerId String?
+  stipeCustomer    StripeCustomer?
+}
+
+model StripeCustomer {
+  customerId String @unique
+
+  organizationId String       @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 }
 
 model Credential {
-  id             String       @id @default(cuid())
-  createdAt      DateTime     @default(now())
-  secretHash     String       @unique
-  name           String
-  lastUsed       DateTime?
+  id         String    @id @default(cuid())
+  createdAt  DateTime  @default(now())
+  secretHash String    @unique
+  name       String
+  lastUsed   DateTime?
+
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   organizationId String
 
@@ -38,15 +50,17 @@ model Credential {
 }
 
 model Invitation {
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-  tokenHash       String           @unique
-  email           String
-  organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  organizationId  String
-  invitedByUser   User?            @relation(fields: [invitedByUserId], references: [id], onDelete: SetNull)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  tokenHash String           @unique
+  email     String
+  status    InvitationStatus @default(PENDING)
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+
+  invitedByUser   User?   @relation(fields: [invitedByUserId], references: [id], onDelete: SetNull)
   invitedByUserId String?
-  status          InvitationStatus @default(PENDING)
 
   @@id(name: "invitationId", [organizationId, email])
   @@index([organizationId])
@@ -59,14 +73,15 @@ enum InvitationStatus {
 }
 
 model Membership {
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  organizationId String
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId         String
-  isActive       Boolean
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
 
-  membershipRole MembershipRole @default(MEMBER)
   joinedAt       DateTime       @default(now())
+  isActive       Boolean
+  membershipRole MembershipRole @default(MEMBER)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   // permissions
   canDeleteTicket Boolean @default(true)
@@ -82,11 +97,12 @@ enum MembershipRole {
 }
 
 model User {
-  id                      String                   @id @default(cuid())
-  username                String                   @unique
-  email                   String                   @unique
-  emailVerified           Boolean                  @default(false)
-  passwordHash            String
+  id            String  @id @default(cuid())
+  username      String  @unique
+  email         String  @unique
+  emailVerified Boolean @default(false)
+  passwordHash  String
+
   sessions                Session[]
   tickets                 Ticket[]
   comments                Comment[]
@@ -102,8 +118,9 @@ model EmailVerificationToken {
   createdAt DateTime @default(now())
   expiresAt DateTime
   email     String
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -111,8 +128,9 @@ model EmailVerificationToken {
 model PasswordResetToken {
   tokenHash String   @unique
   expiresAt DateTime
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -120,26 +138,30 @@ model PasswordResetToken {
 model Session {
   id        String   @id
   expiresAt DateTime
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
 
 model Ticket {
-  id                 String       @id @default(cuid())
-  createdAt          DateTime     @default(now())
-  updatedAt          DateTime     @updatedAt
-  title              String
-  content            String       @db.VarChar(1024)
-  status             TicketStatus @default(OPEN)
-  deadline           String
-  bounty             Int
-  userId             String
-  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String       @id @default(cuid())
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  title     String
+  content   String       @db.VarChar(1024)
+  status    TicketStatus @default(OPEN)
+  deadline  String
+  bounty    Int
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId String
+
   comments           Comment[]
-  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  organizationId     String
   attachments        Attachment[]
   referencedTickets  Ticket[]     @relation("TicketReferences")
   referencingTickets Ticket[]     @relation("TicketReferences")
@@ -149,12 +171,14 @@ model Ticket {
 }
 
 model Attachment {
-  id        String           @id @default(cuid())
-  name      String
-  entity    AttachmentEntity
-  ticket    Ticket?          @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  ticketId  String?
-  comment   Comment?         @relation(fields: [commentId], references: [id])
+  id     String           @id @default(cuid())
+  name   String
+  entity AttachmentEntity
+
+  ticket   Ticket? @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticketId String?
+
+  comment   Comment? @relation(fields: [commentId], references: [id])
   commentId String?
 
   @@index([ticketId])
@@ -167,13 +191,15 @@ enum AttachmentEntity {
 }
 
 model Comment {
-  id          String       @id @default(cuid())
-  createdAt   DateTime     @default(now())
-  content     String       @db.VarChar(1024)
-  ticketId    String
-  ticket      Ticket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
-  userId      String?
-  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  content   String   @db.VarChar(1024)
+
+  ticketId String
+  ticket   Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  userId   String?
+  user     User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
   attachments Attachment[]
 
   @@index([ticketId])

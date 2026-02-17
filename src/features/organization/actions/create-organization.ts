@@ -5,6 +5,7 @@ import z from "zod"
 
 import { setCookieByKey } from "@/actions/cookies"
 import { getAuthOrRedirect } from "@/features/auth/queries/get-auth-or-redirect"
+import { inngest } from "@/lib/inngest"
 import { prisma } from "@/lib/prisma"
 import { ticketsPath } from "@/paths"
 import {
@@ -30,8 +31,8 @@ export const createOrganization = async (
       name: formData.get("name"),
     })
 
-    await prisma.$transaction(async (trn) => {
-      const organization = await trn.organization.create({
+    const organization = await prisma.$transaction(async (trn) => {
+      const createdOrganization = await trn.organization.create({
         data: {
           ...data,
           memberships: {
@@ -44,17 +45,32 @@ export const createOrganization = async (
         },
       })
 
+      console.log("createdOrganization: ", createdOrganization)
+
       await trn.membership.updateMany({
         where: {
           userId: user.id,
           organizationId: {
-            not: organization.id,
+            not: createdOrganization.id,
           },
         },
         data: {
           isActive: false,
         },
       })
+
+      console.log("updated membership")
+      console.log("return: ", createdOrganization)
+      return createdOrganization
+    })
+    console.log("organization: ", organization)
+
+    await inngest.send({
+      name: "app/organization.created",
+      data: {
+        organizationId: organization.id,
+        byEmail: user.email,
+      },
     })
   } catch (error) {
     return fromErrorToActionState(error, formData)
