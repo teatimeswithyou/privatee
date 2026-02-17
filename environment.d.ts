@@ -8,6 +8,8 @@ declare global {
       AWS_REGION: string
       AWS_ENDPOINT: string
       AWS_BUCKET_NAME: string
+      NEXT_PUBLIC_STRIPE_PUBLICSHARE_KEY: string
+      STRIPE_SECRET_KEY: string
     }
   }
 }
