@@ -4,7 +4,9 @@ import { redirect } from "next/navigation"
 
 import { getAdminOrRedirect } from "@/features/membership/queries/get-admin-or-redirect"
 import { prisma } from "@/lib/prisma"
-import { signInPath } from "@/paths"
+import { stripe } from "@/lib/stripe"
+import { getBaseUrl } from "@/utils/url"
+import { pricingPath, signInPath, subscriptionPath } from "@/paths"
 import { toActionState } from "@/components/form/utils/to-action-state"
 
 type CreateCheckoutSessionArgs = {
@@ -32,11 +34,33 @@ export const createCheckoutSession = async ({
     return toActionState("ERROR", "Stripe customer not found")
   }
 
-  // TODO
+  const price = await stripe.prices.retrieve(priceId)
 
-  // if (!session.url) {
-  //   return toActionState("ERROR", "Session URL could not be created")
-  // }
+  const session = await stripe.checkout.sessions.create({
+    billing_address_collection: "auto",
+    line_items: [
+      {
+        price: price.id,
+        quantity: 1,
+      },
+    ],
+    customer: stripeCustomer.customerId,
+    mode: "subscription",
+    success_url: `${getBaseUrl()}${subscriptionPath(organizationId)}`,
+    cancel_url: `${getBaseUrl()}${pricingPath()}`,
+    metadata: {
+      organizationId,
+    },
+    subscription_data: {
+      metadata: {
+        organizationId,
+      },
+    },
+  })
 
-  return toActionState("SUCCESS", "test")
+  if (!session.url) {
+    return toActionState("ERROR", "Session URL could not be created")
+  }
+
+  redirect(session.url)
 }
