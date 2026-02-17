@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useAuth } from "@/features/auth/hooks/use-auth"
 import { cn } from "@/lib/utils"
 import { getActivePath } from "@/utils/get-active-path"
-import { signInPath, signUpPath } from "@/paths"
+import { pricingPath, signInPath, signUpPath } from "@/paths"
 
 import { navItems } from "../constants"
 import { SidebarItem } from "./sidebar-item"
@@ -18,7 +18,7 @@ export const SideBar = () => {
   const { activeIndex } = getActivePath(
     pathName,
     navItems.map((item) => item.href),
-    [signInPath(), signUpPath()]
+    [signInPath(), signUpPath(), pricingPath()]
   )
 
   const [isTransition, setTransition] = useState(false)

@@ -24,6 +24,10 @@ export const signIn = async (_actionState: ActionState, formData: FormData) => {
     const { email, password } = signInSchema.parse(Object.fromEntries(formData))
     const user = await prisma.user.findUnique({
       where: { email },
+      select: {
+        id: true,
+        passwordHash: true,
+      },
     })
 
     const validPassword = await verify(
