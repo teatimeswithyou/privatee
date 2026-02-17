@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import { useQueryState, useQueryStates } from "nuqs"
 
 import { PaginatedData } from "@/types/pagination"
-import { Pagination } from "@/components/pagination"
+import { Pagination } from "@/components/pagination/pagination"
 
 import {
   paginationOptions,
