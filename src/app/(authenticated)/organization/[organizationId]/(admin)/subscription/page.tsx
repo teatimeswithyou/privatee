@@ -1,11 +1,10 @@
-import Link from "next/link"
+import { Suspense } from "react"
 import { LucideSettings } from "lucide-react"
 
 import { CustomerPortalForm } from "@/features/stripe/components/customer-portal.form"
-import { pricingPath } from "@/paths"
-import { Button } from "@/components/ui/button"
+import { Products } from "@/features/stripe/components/products"
 import { Heading } from "@/components/heading"
-import { Placeholder } from "@/components/placeholder"
+import { Spinner } from "@/components/spinner"
 
 import { OrganizationBreadcrumbs } from "../_navigation/tabs"
 
@@ -32,14 +31,9 @@ const SubscriptionPage = async ({ params }: SubscriptionPageProps) => {
         }
       />
 
-      <Placeholder
-        label="No subscription for this organization"
-        button={
-          <Button asChild variant="outline">
-            <Link href={pricingPath()}>Go to Pricing</Link>
-          </Button>
-        }
-      />
+      <Suspense fallback={<Spinner />}>
+        <Products organizationId={organizationId} />
+      </Suspense>
     </div>
   )
 }

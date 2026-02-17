@@ -33,7 +33,7 @@ export async function POST(req: Request) {
       case "customer.subscription.created":
         handleSubscriptionCreated(event.data.object)
         break
-      case "customer.subscription.created":
+      case "customer.subscription.updated":
         handleSubscriptionUpdated(event.data.object)
         break
       default:
