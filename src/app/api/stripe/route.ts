@@ -2,14 +2,15 @@ import { headers } from "next/headers"
 import { NextResponse } from "next/server"
 import Stripe from "stripe"
 
+import { stripeData } from "@/features/stripe/data"
 import { stripe } from "@/lib/stripe"
 
 const handleSubscriptionCreated = async (subscription: Stripe.Subscription) => {
-  console.log(`Created ${subscription.id}: ${subscription.status}`)
+  await stripeData.createSubscription(subscription)
 }
 
-const handleSubscriptionUpdated = (subscription: Stripe.Subscription) => {
-  console.log(`Updated ${subscription.id}: ${subscription.status}`)
+const handleSubscriptionUpdated = async (subscription: Stripe.Subscription) => {
+  await stripeData.updateSubscription(subscription)
 }
 
 export async function POST(req: Request) {

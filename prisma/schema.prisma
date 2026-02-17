@@ -41,7 +41,7 @@ model StripeCustomer {
 }
 
 enum StripeSubscriptionStatus {
-  isActive
+  active
   incomplete
   incomplete_expired
   past_due
