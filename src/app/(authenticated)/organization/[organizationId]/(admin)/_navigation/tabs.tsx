@@ -7,6 +7,7 @@ import {
   invitationsPath,
   membershipsPath,
   organizationsPath,
+  subscriptionPath,
 } from "@/paths"
 import { BreadCrumbs } from "@/components/breadcrumbs"
 
@@ -18,7 +19,14 @@ export const OrganizationBreadcrumbs = () => {
     memberships: "Memberships" as const,
     invitations: "Invitations" as const,
     credentials: "Credentials" as const,
-  }[pathName.split("/").at(-1) as "memberships" | "invitations" | "credentials"]
+    subscription: "Subscription" as const,
+  }[
+    pathName.split("/").at(-1) as
+      | "memberships"
+      | "invitations"
+      | "credentials"
+      | "subscription"
+  ]
 
   return (
     <BreadCrumbs
@@ -42,6 +50,10 @@ export const OrganizationBreadcrumbs = () => {
             {
               title: "Credentials",
               href: credentialsPath(params.organizationId),
+            },
+            {
+              title: "Subscription",
+              href: subscriptionPath(params.organizationId),
             },
           ],
         },

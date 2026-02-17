@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card"
 
 import { getActiveProducts } from "../queries/get-active-products"
+import { CheckoutSessionForm } from "./checkout-session-form"
 
 type PricesProps = {
   organizationId?: string | null
@@ -27,12 +28,16 @@ const Prices = async ({ organizationId, productId }: PricesProps) => {
   return (
     <div className="flex gap-x-2">
       {prices.data.map((price) => (
-        <button key={price.id}>
+        <CheckoutSessionForm
+          organizationId={organizationId}
+          priceId={price.id}
+          key={price.id}
+        >
           <span className="text-lg font-bold">
             {toCurrencyFromCent(price.unit_amount || 0, price.currency)}
           </span>
           &nbsp;/&nbsp;<span>{price.recurring?.interval}</span>
-        </button>
+        </CheckoutSessionForm>
       ))}
     </div>
   )

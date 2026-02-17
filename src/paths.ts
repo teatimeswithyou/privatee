@@ -26,6 +26,8 @@ export const invitationsPath = (organizationId: string) =>
   `/organization/${organizationId}/invitations`
 export const credentialsPath = (organizationId: string) =>
   `/organization/${organizationId}/credentials`
+export const subscriptionPath = (organizationId: string) =>
+  `/organization/${organizationId}/subscription`
 
 export const onboardingPath = () => "/onboarding"
 export const selectActiveOrganizationPath = () =>
