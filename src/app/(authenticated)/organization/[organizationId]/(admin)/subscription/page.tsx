@@ -1,5 +1,7 @@
 import Link from "next/link"
+import { LucideSettings } from "lucide-react"
 
+import { CustomerPortalForm } from "@/features/stripe/components/customer-portal.form"
 import { pricingPath } from "@/paths"
 import { Button } from "@/components/ui/button"
 import { Heading } from "@/components/heading"
@@ -20,6 +22,14 @@ const SubscriptionPage = async ({ params }: SubscriptionPageProps) => {
         title="Subscription"
         description="Manage your subscription"
         tabs={<OrganizationBreadcrumbs />}
+        actions={
+          <CustomerPortalForm organizationId={organizationId}>
+            <>
+              <LucideSettings className="h-4 w-4" />
+              Manage Subscription
+            </>
+          </CustomerPortalForm>
+        }
       />
 
       <Placeholder
